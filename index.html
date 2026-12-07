@@ -1,0 +1,2532 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agencia La Fortuna</title>
+    <meta name="description" content="Agencia La Fortuna, agencia oficial de Lotería de la Ciudad en Viamonte 1712, Recoleta, CABA. Resultados de la quiniela, pozos y tu jugada por WhatsApp al 11 2863-1891." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* WhatsApp green, darkened with the hero navy so light text keeps 4.5:1 */
+      .x-wa {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 0 22px;
+        border-radius: var(--r-pill);
+        background: var(--fill-system-green);
+        color: var(--hero-surface);
+        font: var(--type-body-strong);
+        text-decoration: none;
+        box-shadow: var(--hark-shadow);
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) ease;
+      }
+      .x-wa:hover { box-shadow: inset 0 0 0 100px var(--hover-wash-primary-on), var(--hark-shadow); }
+      .x-wa:active { transform: scale(0.97); }
+      .x-wa svg { flex: none; }
+      .x-wa__num { font: var(--type-caption); color: var(--text-secondary); }
+
+      .x-fab {
+        position: fixed;
+        right: max(16px, env(safe-area-inset-right));
+        bottom: max(16px, env(safe-area-inset-bottom));
+        z-index: 60;
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: var(--fill-system-green);
+        color: var(--hero-surface);
+        box-shadow: var(--hark-shadow);
+        transition: transform var(--dur-quick) var(--ease-out);
+      }
+      .x-fab:hover { transform: scale(1.06); }
+      .x-fab:active { transform: scale(0.95); }
+
+      .x-logo {
+        display: inline-block;
+        justify-self: start;
+        padding: 6px 12px;
+        border-radius: var(--r-s);
+        background: var(--hero-text);
+      }
+      .x-logo img { display: block; height: 40px; width: auto; }
+
+      /* Holiday notice */
+      .x-alert {
+        display: grid;
+        gap: 6px;
+        padding: 18px 22px;
+        border-radius: var(--r-m);
+        border: 1px solid var(--stroke-system-orange);
+        background: color-mix(in srgb, var(--fill-system-orange) 8%, var(--fill-primary-on));
+      }
+      .x-alert__head { display: flex; align-items: center; gap: 8px; font: var(--type-tag); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+      .x-alert__head::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--fill-system-orange); }
+      .x-alert p { font: var(--type-body); }
+      .x-alert strong { font-weight: var(--weight-bold); }
+
+      /* Jackpots */
+      .x-pozos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+      .x-pozo {
+        display: grid;
+        align-content: start;
+        gap: 6px;
+        padding: 22px 24px;
+        border-radius: var(--r-m);
+        background: var(--fill-tertiary);
+      }
+      .x-pozo--top { background: color-mix(in srgb, var(--chart-1) 45%, var(--fill-tertiary)); }
+      .x-pozo__game { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: var(--type-label); }
+      .x-pozo__fig { font: var(--type-title); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+      .x-pozo--top .x-pozo__fig { font: var(--type-display); }
+      .x-pozo__when { font: var(--type-small); color: var(--text-secondary); }
+      @media (min-width: 900px) { .x-pozo--top { grid-column: span 2; } }
+
+      /* Quiniela sign with hotspots */
+      .x-updated { font: var(--type-caption); color: var(--text-secondary); }
+      .x-hint { display: flex; align-items: center; gap: 8px; font: var(--type-label); color: var(--text-secondary); margin-bottom: 12px; }
+      .x-hint::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--fill-system-green); }
+      .x-sign { position: relative; width: 100%; aspect-ratio: 1376 / 849; border-radius: var(--r-m); overflow: hidden; background: var(--fill-tertiary); }
+      .x-sign img { display: block; width: 100%; height: 100%; object-fit: contain; }
+      .x-sign img[hidden] { display: none; }
+      .x-hot {
+        position: absolute;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        cursor: pointer;
+        transition: box-shadow var(--dur-quick) ease, background var(--dur-quick) ease;
+      }
+      /* Phones: cells are too small for 44px buttons, so the whole sign is one tap area mapped to its cells */
+      @media (max-width: 599px) {
+        .x-hot { display: none; }
+        .x-sign { cursor: pointer; }
+      }
+      /* Latest draw column of today's sign: each cell pulses for 90 minutes after the draw */
+      .x-blink { position: absolute; inset: 0; pointer-events: none; }
+      .x-blink[hidden] { display: none; }
+      .x-blink__cell {
+        position: absolute;
+        background-repeat: no-repeat;
+        border-radius: 6px;
+        pointer-events: none;
+        transform-origin: center;
+        will-change: transform, filter;
+        animation: x-blink-pulse 1.2s ease-in-out infinite;
+      }
+      @keyframes x-blink-pulse {
+        0%, 100% { transform: scale(1); filter: brightness(1); box-shadow: 0 0 0 0 rgba(255, 230, 140, 0); }
+        50% { transform: scale(1.12); filter: brightness(1.18); box-shadow: 0 0 14px 4px rgba(255, 230, 140, 0.6); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-blink__cell { animation: none; filter: brightness(1.12); box-shadow: 0 0 12px 3px rgba(255, 230, 140, 0.55); }
+      }
+      .x-hot:hover, .x-hot:focus-visible {
+        outline: none;
+        background: rgba(255, 255, 255, 0.14);
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 14px 4px rgba(255, 230, 140, 0.75);
+      }
+
+      /* Premios dialog */
+      .x-modal {
+        width: min(560px, calc(100vw - 24px));
+        max-height: calc(100dvh - 24px);
+        padding: 0;
+        border: 1px solid var(--stroke-secondary);
+        border-radius: var(--r-l);
+        background: var(--fill-primary-on);
+        color: var(--text-primary);
+        box-shadow: var(--hark-shadow);
+      }
+      .x-modal::backdrop { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); }
+      .x-modal__in { display: grid; gap: 16px; padding: 22px 22px 24px; }
+      .x-modal__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .x-modal__title { font: var(--type-heading); margin: 0; }
+      .x-modal__close {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: var(--tap);
+        height: var(--tap);
+        margin: -8px -8px 0 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--fill-tertiary);
+        color: var(--text-primary);
+        cursor: pointer;
+      }
+      .x-modal__close:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
+      .x-premios { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+      .x-premios ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+      .x-premios li {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: var(--r-s);
+        background: var(--fill-tertiary);
+      }
+      .x-premios li.is-cabeza { background: color-mix(in srgb, var(--chart-1) 55%, var(--fill-primary-on)); }
+      .x-premios__pos { font: var(--type-caption); color: var(--text-secondary); }
+      .x-premios__num { font: var(--weight-medium) var(--size-heading)/1.2 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+      .x-premios .is-cabeza .x-premios__pos { color: var(--text-primary); font-weight: var(--weight-medium); }
+
+      /* Drawn numbers */
+      .x-balls { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+      .cards .x-balls li { padding: 0; border: 0; }
+      .x-balls li {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--fill-primary-on);
+        border: 1px solid var(--stroke-primary) !important;
+        font: var(--type-tag);
+        font-variant-numeric: tabular-nums;
+      }
+      .x-meta { font: var(--type-small); color: var(--text-secondary); margin-bottom: 4px; }
+      .x-mod { font: var(--type-label); }
+
+      /* Game cards in each game's brand colors (the same in light and dark mode) */
+      .x-pozo.x-g, .cards > .x-g { overflow: hidden; background: var(--g-bg); color: var(--g-fg); }
+      .x-g .x-g__logo {
+        display: grid;
+        place-items: center;
+        margin: -22px -24px 16px;
+        padding: 12px 16px;
+        background: var(--g-logo, transparent);
+        box-shadow: inset 0 -6px 0 var(--g-line, transparent);
+        min-height: 84px;
+      }
+      .x-g .x-g__logo img { display: block; height: 60px; width: auto; max-width: 100%; object-fit: contain; }
+      .x-pozo--top .x-g__logo { min-height: 100px; }
+      .x-pozo--top .x-g__logo img { height: 76px; }
+      .x-g .x-meta, .x-g .x-pozo__when, .x-g small { color: var(--g-sub); }
+      .x-g .x-mod { color: var(--g-mod, inherit); font-weight: var(--weight-bold); }
+      .x-g .dot { color: inherit; }
+      .cards > .x-g li { border-bottom-color: var(--g-rule); }
+      .x-g .x-balls li {
+        background: var(--g-ball);
+        color: var(--g-ball-fg);
+        border: 0 !important;
+        font-weight: var(--weight-bold);
+        box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+      }
+      @media (max-width: 599px) { .cards > .x-g .x-g__logo { margin: -18px -18px 14px; } }
+      /* Price per jugada: a full-width band in each game's strong color, right under its logo */
+      .cards > .x-g .x-price {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: center;
+        column-gap: 12px;
+        row-gap: 2px;
+        margin: -16px -24px 16px;
+        padding: 12px 16px 14px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.1) 100%),
+          var(--g-ball);
+        color: var(--g-ball-fg);
+        font-family: var(--sans);
+        font-size: var(--size-body);
+        font-weight: var(--weight-bold);
+        letter-spacing: 0.06em;
+        line-height: 1.2;
+        text-transform: uppercase;
+        text-align: center;
+        box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2), 0 4px 8px -4px rgba(0, 0, 0, 0.4);
+      }
+      .cards > .x-g .x-price b {
+        font: var(--type-figure);
+        font-weight: var(--weight-bold);
+        letter-spacing: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      @media (max-width: 599px) { .cards > .x-g .x-price { margin: -14px -18px 14px; } }
+
+      .x-g--lotoplus { --g-bg: #E2231A; --g-fg: #fff; --g-sub: #fff; --g-rule: rgba(0, 0, 0, 0.25); --g-logo: #fff; --g-line: #111; --g-ball: #111; --g-ball-fg: #fff; }
+      .x-g--poceada { --g-bg: #FFD200; --g-fg: #1a1a1a; --g-sub: #3d3300; --g-rule: rgba(0, 0, 0, 0.15); --g-logo: #2BA833; --g-ball: #2EA836; --g-ball-fg: #08200a; --g-mod: #1a1a1a; }
+      .x-g--quini6 { --g-bg: #4B1478; --g-fg: #fff; --g-sub: rgba(255, 255, 255, 0.82); --g-rule: rgba(255, 255, 255, 0.18); --g-logo: #3A0150; --g-line: #F04E23; --g-ball: #F04E23; --g-ball-fg: #1c0530; --g-mod: #1EA7E1; }
+      .x-g--brinco { --g-bg: #0B3C8C; --g-fg: #fff; --g-sub: rgba(255, 255, 255, 0.82); --g-rule: rgba(255, 255, 255, 0.18); --g-logo: #002959; --g-line: #FFC72C; --g-ball: #FFC72C; --g-ball-fg: #0B2450; --g-mod: #FFC72C; }
+      .x-g--telekino { --g-bg: #0E5BB5; --g-fg: #fff; --g-sub: rgba(255, 255, 255, 0.85); --g-rule: rgba(255, 255, 255, 0.2); --g-logo: #fff; --g-line: #F7941D; --g-ball: #F7941D; --g-ball-fg: #1d1203; }
+      .x-g--telekino .x-g__logo { box-shadow: inset 0 -6px 0 #43B02A, inset 0 -12px 0 #F7941D; }
+      .x-g--telekino .dot::before { background: #43B02A; box-shadow: 0 0 0 2px #fff; }
+      .x-g--loto5 { --g-bg: #fff; --g-fg: #111; --g-sub: #4a4a4a; --g-rule: rgba(0, 0, 0, 0.12); --g-logo: #fff; --g-ball: #C8102E; --g-ball-fg: #fff; border: 1px solid rgba(0, 0, 0, 0.12); }
+      .x-g--loto5 .x-g__logo {
+        box-shadow: none;
+        background:
+          linear-gradient(90deg, #C8102E 0 25%, #111 25% 50%, #3A9A3F 50% 75%, #C8102E 75%) bottom / 100% 8px no-repeat,
+          #fff;
+      }
+      .x-g--loto5 .x-balls li:nth-child(3n + 2) { --g-ball: #111; --g-ball-fg: #fff; }
+      .x-g--loto5 .x-balls li:nth-child(3n) { --g-ball: #3A9A3F; --g-ball-fg: #071a08; }
+
+      /* 3D look, like the agency's celeste shop signs */
+      .x-g--lotoplus { --g-emboss: #7A110C; }
+      .x-g--poceada { --g-emboss: #B08A00; }
+      .x-g--quini6 { --g-emboss: #22053A; }
+      .x-g--brinco { --g-emboss: #04193D; }
+      .x-g--telekino { --g-emboss: #06305F; }
+      .x-g--loto5 { --g-emboss: #E7A3AE; }
+
+      /* Cards: raised, glossy, beveled, slightly tilted back */
+      .x-pozo.x-g, .cards > .x-g {
+        position: relative;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0, rgba(255, 255, 255, 0.06) 28%, rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, 0.08) 100%),
+          var(--g-bg);
+        border-top: 1px solid rgba(255, 255, 255, 0.55);
+        border-bottom: 3px solid rgba(0, 0, 0, 0.28);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.35),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+          0 1px 1px rgba(0, 0, 0, 0.12),
+          0 4px 8px rgba(0, 0, 0, 0.12),
+          0 14px 28px -8px rgba(0, 0, 0, 0.32);
+        transform: perspective(1000px) rotateX(3deg);
+        transform-origin: 50% 100%;
+        transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+      }
+      .x-g--loto5.x-g { border-left: 1px solid rgba(0, 0, 0, 0.12); border-right: 1px solid rgba(0, 0, 0, 0.12); border-top-color: rgba(0, 0, 0, 0.06); border-bottom-color: rgba(0, 0, 0, 0.2); }
+      .x-pozo.x-g:hover, .cards > .x-g:hover,
+      .x-pozo.x-g:active, .cards > .x-g:active,
+      .x-pozo.x-g:focus-within, .cards > .x-g:focus-within {
+        transform: perspective(1000px) rotateX(0deg) translateY(-3px);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.35),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+          0 2px 2px rgba(0, 0, 0, 0.12),
+          0 8px 14px rgba(0, 0, 0, 0.14),
+          0 22px 40px -10px rgba(0, 0, 0, 0.38);
+      }
+
+      /* Logos: a raised, beveled plate with a gloss sheen */
+      .x-g .x-g__logo {
+        position: relative;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0, rgba(255, 255, 255, 0.08) 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.1) 100%),
+          var(--g-logo, transparent);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.7),
+          inset 0 -6px 0 var(--g-line, rgba(0, 0, 0, 0.12)),
+          0 5px 10px -4px rgba(0, 0, 0, 0.4);
+      }
+      .x-g .x-g__logo::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.32) 44%, rgba(255, 255, 255, 0) 58%);
+        pointer-events: none;
+      }
+      .x-g .x-g__logo img {
+        position: relative;
+        z-index: 1;
+        filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.3)) drop-shadow(0 5px 6px rgba(0, 0, 0, 0.22));
+      }
+      .x-g--telekino .x-g__logo {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.7),
+          inset 0 -6px 0 #43B02A,
+          inset 0 -12px 0 #F7941D,
+          0 5px 10px -4px rgba(0, 0, 0, 0.4);
+      }
+      .x-g--loto5 .x-g__logo {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.06) 100%),
+          linear-gradient(90deg, #C8102E 0 25%, #111 25% 50%, #3A9A3F 50% 75%, #C8102E 75%) bottom / 100% 8px no-repeat,
+          #fff;
+        box-shadow: inset 0 1px 0 #fff, 0 5px 10px -4px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Number balls: real lottery-ball shading */
+      .x-g .x-balls li {
+        background:
+          radial-gradient(circle at 32% 26%,
+            rgba(255, 255, 255, 0.95) 0,
+            rgba(255, 255, 255, 0.55) 9%,
+            rgba(255, 255, 255, 0) 30%),
+          radial-gradient(circle at 40% 35%,
+            color-mix(in srgb, var(--g-ball) 80%, #fff) 0,
+            var(--g-ball) 45%,
+            color-mix(in srgb, var(--g-ball) 62%, #000) 100%);
+        background-color: var(--g-ball);
+        box-shadow:
+          inset -2px -3px 4px rgba(0, 0, 0, 0.28),
+          inset 1px 1px 2px rgba(255, 255, 255, 0.3),
+          0 3px 4px -1px rgba(0, 0, 0, 0.42),
+          0 1px 1px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Pozo amounts: embossed, extruded in each card's darker shade */
+      .x-g .x-pozo__fig {
+        text-shadow:
+          0 1px 0 var(--g-emboss),
+          0 2px 0 var(--g-emboss),
+          0 3px 0 var(--g-emboss),
+          0 4px 1px rgba(0, 0, 0, 0.25),
+          0 6px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Próximo pozo inside each results card: a beveled band in the game's own color */
+      .x-g .x-pot {
+        display: grid;
+        gap: 6px;
+        margin: 16px -24px 0;
+        padding: 18px 24px 20px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0, rgba(255, 255, 255, 0.04) 40%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.1) 100%),
+          color-mix(in srgb, var(--g-bg) 88%, #000);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 3px solid rgba(0, 0, 0, 0.22);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.15), 0 6px 12px -6px rgba(0, 0, 0, 0.35);
+      }
+      .x-g--loto5 .x-pot { background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.04) 100%), #f4f4f4; border-top-color: rgba(0, 0, 0, 0.06); border-bottom-color: rgba(0, 0, 0, 0.14); }
+      .x-g .x-pot p { margin: 0; }
+      .x-g .x-pot .x-pozo__game { color: var(--g-sub); }
+      .x-pot__extra { font: var(--type-caption); color: var(--g-sub); padding-top: 8px; margin-top: 2px; border-top: 1px solid var(--g-rule); }
+      .x-pot__extra strong { color: var(--g-fg); font-weight: var(--weight-medium); }
+      @media (max-width: 599px) { .x-g .x-pot { margin-inline: -18px; padding-inline: 18px; } }
+
+      /* Cabezas sign: framed and raised, like a celeste shop sign */
+      .x-signscroll {
+        box-sizing: border-box;
+        width: 100%;
+        /* Whole sign on screen: width capped by 720px and by 80% of the viewport height (sign is 1376:849) */
+        max-width: min(720px, calc((80vh - 24px) * 1376 / 849 + 20px));
+        max-width: min(720px, calc((80svh - 24px) * 1376 / 849 + 20px));
+        margin-inline: auto;
+        padding: 10px;
+        border-radius: var(--r-l);
+        background: linear-gradient(180deg, #9ADAF7 0, #4FB3E3 45%, #2A86BF 100%);
+        border-top: 1px solid rgba(255, 255, 255, 0.7);
+        border-bottom: 3px solid #1C5F8A;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.5),
+          0 2px 3px rgba(0, 0, 0, 0.15),
+          0 10px 18px -6px rgba(0, 0, 0, 0.3),
+          0 26px 48px -18px rgba(0, 0, 0, 0.5);
+      }
+      .x-sign { border-radius: var(--r-s); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.35); }
+      @media (max-width: 599px) {
+        .x-signscroll {
+          padding: 3px; border-radius: var(--r-s); border-bottom-width: 2px;
+          max-width: calc((80vh - 9px) * 1376 / 849 + 6px);
+          max-width: calc((80svh - 9px) * 1376 / 849 + 6px);
+        }
+        .x-sign { border-radius: 9px; }
+        .x-pozo.x-g, .cards > .x-g { transform: perspective(1000px) rotateX(2deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-pozo.x-g, .cards > .x-g,
+        .x-pozo.x-g:hover, .cards > .x-g:hover,
+        .x-pozo.x-g:active, .cards > .x-g:active,
+        .x-pozo.x-g:focus-within, .cards > .x-g:focus-within { transform: none; transition: none; }
+      }
+
+      /* "Jugá por WhatsApp" on each game: WhatsApp green, dark text, raised like the cards */
+      .x-wabtn-row { display: flex; justify-content: center; margin-top: 16px; }
+      .x-pozo .x-wabtn, .cards > .x-g .x-wabtn { margin-top: 14px; justify-self: start; }
+      .x-wabtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 50px;
+        padding: 0 18px;
+        border-radius: var(--r-pill);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0, rgba(255, 255, 255, 0.08) 48%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.08) 100%),
+          #25D366;
+        color: #072b14;
+        font: var(--type-label);
+        font-weight: var(--weight-bold);
+        text-decoration: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.6);
+        border-bottom: 3px solid #128C4B;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.45),
+          0 2px 3px rgba(0, 0, 0, 0.2),
+          0 6px 12px -4px rgba(0, 0, 0, 0.35);
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) ease;
+      }
+      .x-wabtn svg { flex: none; }
+      .x-wabtn:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 4px rgba(0, 0, 0, 0.2), 0 10px 16px -4px rgba(0, 0, 0, 0.38); }
+      .x-wabtn:active { transform: translateY(2px); border-bottom-width: 1px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 2px rgba(0, 0, 0, 0.2); }
+      .x-wabtn:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+      /* Sundays: WhatsApp buttons greyed out and inert */
+      a.x-closed, a.x-closed:hover, a.x-closed:active {
+        background: var(--fill-tertiary);
+        color: var(--text-secondary);
+        border: 1px solid var(--stroke-secondary);
+        box-shadow: none;
+        transform: none;
+        cursor: not-allowed;
+        text-align: center;
+      }
+      a.x-closed.btn { pointer-events: auto; }
+      .x-sunday { font-weight: var(--weight-bold); }
+      .x-sunday[hidden] { display: none; }
+      /* Live open/closed pill: the solid chip, with a pulsing green or a red dot */
+      .x-open { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 2px; font: var(--type-caption); color: var(--hero-text-muted); }
+      .x-open[hidden] { display: none; }
+      .x-open .chip { font-weight: var(--weight-medium); }
+      .x-open .chip::before { width: 8px; height: 8px; }
+      .x-open.is-open .chip::before { animation: x-pulse 2s var(--ease-out) infinite; }
+      .x-open.is-closed .chip::before { background: var(--fill-system-red); }
+      @keyframes x-pulse {
+        0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--fill-system-green) 70%, transparent); }
+        70%, 100% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--fill-system-green) 0%, transparent); }
+      }
+      @media (prefers-reduced-motion: reduce) { .x-open.is-open .chip::before { animation: none; } }
+      @media (prefers-reduced-motion: reduce) { .x-wabtn, .x-wabtn:hover, .x-wabtn:active { transform: none; transition: none; } }
+
+      .x-mapframe { display: block; width: 100%; height: 320px; border: 0; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-footinfo { display: grid; gap: 6px; justify-items: start; flex: 1 1 100%; }
+      /* Compact hero: about half the default height on every screen */
+      .x-hero-compact.hero, .x-hero-compact.hero:has(> .callout) { min-height: 0; align-items: center; }
+      .x-hero-compact .hero__copy { gap: 4px; max-width: 36rem; padding: clamp(10px, 1.4vw, 15px) clamp(14px, 2vw, 22px); }
+      .x-hero-compact .x-logo { padding: 3px 6px; }
+      .x-hero-compact .x-logo img { height: 18px; }
+      .x-hero-compact .hero__eyebrow { padding: 2px 8px; font-size: var(--size-caption); line-height: 1.3; }
+      .x-hero-compact h1 { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.15; }
+      .x-hero-compact .hero__sub { font-size: var(--size-small); line-height: 1.35; max-width: 46ch; }
+      .x-hero-compact .hero__meta { font-size: var(--size-caption); line-height: 1.3; }
+      .x-hero-compact > .callout { position: static; flex: none; width: min(290px, calc(100% - 24px)); margin: 8px 12px 8px auto; padding: 8px 12px; gap: 4px; }
+      .x-hero-compact > .callout .callout__lead { line-height: 1.3; }
+      .x-hero-compact .x-wa { min-height: 44px; padding: 0 14px; }
+      @media (max-width: 899px) {
+        .x-hero-compact .hero__copy { padding: 26px 12px 6px; max-width: none; }
+        .x-hero-compact .hero__sub { max-width: none; }
+        .x-hero-compact > .callout { width: auto; max-width: none; margin: 0 8px 8px; }
+      }
+      /* Festive scene at the top of the hero: tree, logo plate, swaying Santa, falling pesos and a growing pile */
+      .x-hero-compact.hero { flex-wrap: wrap; }
+      .x-scene {
+        --fall: 236px;
+        position: relative;
+        flex: 0 0 100%;
+        align-self: stretch;
+        height: 240px;
+        overflow: hidden;
+        background:
+          radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 27% 8%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 41% 22%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 63% 10%, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 78% 24%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 91% 12%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+          radial-gradient(ellipse 60% 70% at 50% 45%, rgba(124, 203, 240, 0.35), transparent 70%),
+          linear-gradient(180deg, #0B2450 0%, #134A7C 55%, #2F86BE 100%);
+      }
+      .x-scene::after {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        height: 16px;
+        z-index: 2;
+        background: linear-gradient(180deg, #CFEFFF 0, #EAF8FF 100%);
+        border-radius: 50% 50% 0 0 / 10px 10px 0 0;
+      }
+      .x-rain { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+      .x-bill, .x-coin {
+        position: absolute;
+        top: -24px;
+        left: var(--x);
+        will-change: transform;
+        animation: x-fall var(--d) linear var(--t) infinite;
+      }
+      .x-bill {
+        width: 28px;
+        height: 14px;
+        border-radius: 2px;
+        border: 1px solid #1F5E2C;
+        background:
+          radial-gradient(circle at 50% 50%, #B9E6BF 0 3.5px, transparent 4px),
+          linear-gradient(180deg, #5BBF6C, #2E8A41);
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22);
+      }
+      .x-coin {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        border: 1px solid #8A5F00;
+        background: radial-gradient(circle at 35% 35%, #FFF3B0 0, #F5BD22 50%, #B07D0A 100%);
+      }
+      @keyframes x-fall {
+        0% { transform: translate3d(0, 0, 0) rotate(var(--r0)); opacity: 0; }
+        8% { opacity: 1; }
+        86% { opacity: 1; }
+        100% { transform: translate3d(var(--dx), var(--fall), 0) rotate(var(--r1)); opacity: 0; }
+      }
+      .x-tree, .x-santa { position: absolute; bottom: 8px; height: 80%; width: auto; aspect-ratio: 2 / 3; z-index: 3; overflow: visible; }
+      .x-tree { left: 3%; }
+      .x-santa { right: 3%; transform-origin: 50% 100%; animation: x-sway 2.6s ease-in-out infinite alternate; }
+      @keyframes x-sway { from { transform: translateX(-3px) rotate(-7deg); } to { transform: translateX(3px) rotate(7deg); } }
+      .x-star { transform-box: fill-box; transform-origin: center; animation: x-twinkle 2.2s ease-in-out infinite; }
+      @keyframes x-twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(1.18) rotate(8deg); opacity: 0.8; } }
+      .x-lt { animation: x-blink 1.4s steps(1) infinite; }
+      .x-lt:nth-of-type(2n) { animation-delay: 0.7s; }
+      .x-lt:nth-of-type(3n) { animation-delay: 0.35s; }
+      @keyframes x-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      .x-plate {
+        position: absolute;
+        top: 42%;
+        left: 50%;
+        z-index: 4;
+        width: clamp(118px, 32vw, 250px);
+        padding: 10px 14px;
+        border-radius: var(--r-l);
+        background: radial-gradient(ellipse at 50% 40%, #FFFFFF 0%, #EAF7FF 60%, #CBEBFB 100%);
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7), 0 0 24px 6px rgba(160, 220, 255, 0.55);
+        transform: translate(-50%, -50%);
+        isolation: isolate;
+      }
+      .x-plate::before {
+        content: "";
+        position: absolute;
+        inset: -18px;
+        z-index: -1;
+        border-radius: var(--r-xl);
+        background: radial-gradient(ellipse at center, rgba(200, 238, 255, 0.75) 0%, transparent 70%);
+        animation: x-glow 3s ease-in-out infinite;
+      }
+      @keyframes x-glow { 0%, 100% { opacity: 0.55; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.04); } }
+      .x-plate img { display: block; width: 100%; height: auto; }
+      .x-pile { position: absolute; left: 50%; bottom: 6px; z-index: 5; width: min(58%, 380px); height: auto; aspect-ratio: 240 / 50; transform: translateX(-50%); overflow: visible; }
+      .x-pile g { animation: x-grow 3.4s var(--ease-out) both; }
+      .x-pile .x-pile2 { animation-delay: 3.3s; }
+      .x-pile .x-pile3 { animation-delay: 6.6s; }
+      @keyframes x-grow { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+      @media (max-width: 899px) {
+        .x-scene { order: -1; flex: none; }
+      }
+      @media (max-width: 599px) {
+        .x-scene { --fall: 200px; height: 200px; }
+        .x-tree, .x-santa { height: 76%; }
+        .x-tree { left: 1%; }
+        .x-santa { right: 1%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-bill, .x-coin, .x-santa, .x-star, .x-lt, .x-plate::before, .x-pile g { animation: none; }
+        .x-bill, .x-coin { transform: translate(0, var(--sy)) rotate(var(--r0)); }
+        .x-plate::before { opacity: 0.8; }
+      }
+      /* Resultados anteriores: celeste 3D button, date chips and the cabezas grid */
+      .x-histbtn, .x-date {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 0;
+        border-radius: var(--r-pill);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0, rgba(255, 255, 255, 0.08) 48%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.06) 100%), #7CCBF0;
+        color: #0B2F4A;
+        font: var(--type-label);
+        font-weight: var(--weight-bold);
+        border-top: 1px solid rgba(255, 255, 255, 0.7);
+        border-bottom: 3px solid #1C5F8A;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 3px rgba(0, 0, 0, 0.18), 0 6px 12px -4px rgba(0, 0, 0, 0.32);
+        cursor: pointer;
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) ease;
+      }
+      .x-histbtn { min-height: 52px; padding: 0 22px; font-size: var(--size-body); }
+      .x-histbtn:hover, .x-date:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 3px 4px rgba(0, 0, 0, 0.2), 0 10px 16px -4px rgba(0, 0, 0, 0.36); }
+      .x-histbtn:active, .x-date:active { transform: translateY(2px); border-bottom-width: 1px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.2); }
+      .x-histbtn:focus-visible, .x-date:focus-visible, .x-histback:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+      .x-histbtn[aria-expanded="true"] { background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.08) 100%), #4FB3E3; }
+      .x-hist {
+        display: grid;
+        gap: 16px;
+        margin-top: 16px;
+        padding: 20px;
+        border-radius: var(--r-l);
+        background: linear-gradient(180deg, color-mix(in srgb, #9ADAF7 30%, var(--fill-primary-on)) 0, var(--fill-tertiary) 100%);
+        border-top: 1px solid rgba(255, 255, 255, 0.5);
+        border-bottom: 3px solid color-mix(in srgb, #1C5F8A 60%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 18px -8px rgba(0, 0, 0, 0.25);
+      }
+      .x-hist[hidden] { display: none; }
+      .x-hist__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .x-hist__title { font: var(--type-heading); margin: 0; }
+      .x-histback {
+        flex: none;
+        min-height: var(--tap);
+        padding: 0 16px;
+        border: 1px solid var(--stroke-primary);
+        border-radius: var(--r-pill);
+        background: var(--fill-primary-on);
+        color: var(--text-primary);
+        font: var(--type-label);
+        cursor: pointer;
+      }
+      .x-histback:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
+      .x-dates { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(var(--x-rows, 5), auto); grid-auto-flow: column; gap: 10px; max-width: 440px; }
+      .x-date { min-height: 52px; padding: 0 12px; font-variant-numeric: tabular-nums; }
+      .x-date[aria-pressed="true"] { background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.1) 100%), #1F78AE; color: #fff; border-bottom-color: #0E3E5E; }
+      .x-past { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; font: var(--type-label); }
+      .x-past[hidden] { display: none; }
+      @media (max-width: 599px) {
+        .x-hist { padding: 14px; }
+        .x-hist__title { font: var(--type-body-strong); }
+      }
+      @media (prefers-reduced-motion: reduce) { .x-histbtn, .x-date, .x-histbtn:hover, .x-date:hover, .x-histbtn:active, .x-date:active { transform: none; transition: none; } }
+      /* Ver otro sorteo: per-card 3D button in the game's color, date chips laid out like the cabezas selector */
+      .x-gh { display: grid; gap: 12px; margin-top: 16px; }
+      .x-gh__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; }
+      .x-gbtn, .x-g .x-gdate {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: 0;
+        border-radius: var(--r-pill);
+        font: var(--type-label);
+        font-weight: var(--weight-bold);
+        cursor: pointer;
+        border-top: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 3px rgba(0, 0, 0, 0.2), 0 6px 12px -4px rgba(0, 0, 0, 0.35);
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) ease;
+      }
+      .x-gbtn {
+        min-height: 50px;
+        padding: 0 16px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0, rgba(255, 255, 255, 0.08) 48%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.1) 100%), var(--g-ball);
+        color: var(--g-ball-fg);
+        border-bottom: 3px solid color-mix(in srgb, var(--g-ball) 55%, #000);
+      }
+      .x-gbtn[aria-expanded="true"] { background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.16) 100%), var(--g-ball); }
+      .x-g .x-gdate {
+        min-height: 48px;
+        padding: 4px 8px;
+        font-size: var(--size-small);
+        line-height: 1.25;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+        background: linear-gradient(180deg, #fff 0, #fff 48%, #f1f1f1 52%, #e6e6e6 100%);
+        color: #1a1a1a;
+        border-bottom: 3px solid rgba(0, 0, 0, 0.3);
+      }
+      .x-g--loto5 .x-gdate { border-left: 1px solid rgba(0, 0, 0, 0.12); border-right: 1px solid rgba(0, 0, 0, 0.12); }
+      .x-g .x-gdate[aria-pressed="true"] {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.14) 100%), var(--g-ball);
+        color: var(--g-ball-fg);
+        border-bottom-color: color-mix(in srgb, var(--g-ball) 55%, #000);
+      }
+      .x-gbtn:hover, .x-g .x-gdate:hover { transform: translateY(-1px); }
+      .x-gbtn:active, .x-g .x-gdate:active { transform: translateY(2px); border-bottom-width: 1px; }
+      .x-gbtn:focus-visible, .x-g .x-gdate:focus-visible, .x-g .x-gback:focus-visible { outline: 2px solid var(--g-fg); outline-offset: 3px; }
+      .x-g .x-gdates { max-width: none; gap: 8px; }
+      .x-g .x-gdates[hidden], .x-g .x-gback[hidden] { display: none; }
+      .x-g .x-gback { min-height: 50px; background: #fff; color: #1a1a1a; border-color: rgba(0, 0, 0, 0.2); font-weight: var(--weight-medium); }
+      @media (prefers-reduced-motion: reduce) { .x-gbtn, .x-g .x-gdate, .x-gbtn:hover, .x-g .x-gdate:hover, .x-gbtn:active, .x-g .x-gdate:active { transform: none; transition: none; } }
+      .x-footlogo { display: inline-block; padding: 8px 14px; border-radius: var(--r-s); background: var(--hero-text); }
+      .x-footlogo img { display: block; height: 36px; width: auto; }
+
+      /* La Grande de Navidad: promo banner in La Grande's own colours (fixed in light and dark mode) */
+      .x-lg {
+        --lg-red: #9E1B22; --lg-green: #1F4D33; --lg-cream: #E8DFC0;
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        gap: 12px;
+        padding: 18px 14px 12px;
+        border-radius: var(--r-l);
+        color: var(--lg-cream);
+        background:
+          radial-gradient(2px 2px at 8% 20%, rgba(232, 223, 192, 0.55) 50%, transparent 51%),
+          radial-gradient(2px 2px at 30% 9%, rgba(232, 223, 192, 0.4) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 52% 30%, rgba(232, 223, 192, 0.5) 50%, transparent 51%),
+          radial-gradient(2px 2px at 74% 12%, rgba(232, 223, 192, 0.45) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 92% 34%, rgba(232, 223, 192, 0.5) 50%, transparent 51%),
+          radial-gradient(2px 2px at 16% 62%, rgba(232, 223, 192, 0.3) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 86% 70%, rgba(232, 223, 192, 0.35) 50%, transparent 51%),
+          radial-gradient(ellipse 70% 50% at 20% 0%, rgba(255, 255, 255, 0.12), transparent 70%),
+          linear-gradient(165deg, #B3252D 0%, var(--lg-red) 50%, #7C1218 100%);
+        background-color: var(--lg-red);
+        border-bottom: 4px solid var(--lg-green);
+        box-shadow: 0 2px 3px rgba(0, 0, 0, 0.15), 0 14px 28px -10px rgba(0, 0, 0, 0.4);
+      }
+      .x-lg::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 6px;
+        background: repeating-linear-gradient(135deg, var(--lg-green) 0 10px, var(--lg-cream) 10px 13px);
+      }
+      .x-lg[hidden], section[hidden] { display: none; }
+      .x-lg__top { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .x-lg__top > div { display: grid; gap: 2px; min-width: 0; }
+      .x-lg__buy { display: grid; gap: 10px; min-width: 0; }
+      .x-lg__logo {
+        flex: none;
+        padding: 6px 8px;
+        border-radius: var(--r-s);
+        background: var(--lg-cream);
+        box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 4px 10px -5px rgba(0, 0, 0, 0.45);
+      }
+      .x-lg__logo img { display: block; width: 84px; height: auto; }
+      .x-lg__eyebrow { margin: 0; font: var(--type-tag); text-transform: uppercase; letter-spacing: 0.06em; }
+      .x-lg h2 {
+        margin: 0;
+        font: var(--weight-bold) clamp(19px, 5.4vw, 26px)/1.12 var(--sans);
+        letter-spacing: -0.01em;
+        color: #fff;
+        text-shadow: 0 1px 0 #6A0F14, 0 2px 0 #6A0F14;
+        overflow-wrap: anywhere;
+      }
+      .x-lg h2 span { font-weight: var(--weight-medium); color: var(--lg-cream); }
+      .x-lg__sos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0; font: var(--type-small); }
+      .x-lg__badge {
+        flex: none;
+        padding: 4px 12px;
+        border-radius: var(--r-pill);
+        background: var(--lg-cream);
+        color: var(--lg-red);
+        font: var(--type-label);
+        font-weight: var(--weight-bold);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .x-lg__when { margin: 0; font: var(--type-small); }
+      .x-lg__when strong { font-weight: var(--weight-bold); color: #fff; }
+      .x-cd {
+        margin: 0;
+        padding: 8px 12px;
+        border-radius: var(--r-s);
+        background: var(--lg-green);
+        border-bottom: 2px solid #12301F;
+        font: var(--type-small);
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+      .x-cd[hidden], .x-cd span[hidden] { display: none; }
+      .x-cd b, .x-cd__today { font-weight: var(--weight-bold); color: #fff; }
+      .x-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+      .x-prices div {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0 6px;
+        padding: 7px 10px;
+        border-radius: var(--r-s);
+        background: var(--lg-cream);
+        color: var(--lg-green);
+        box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+      }
+      .x-prices dt { font: var(--type-caption); font-weight: var(--weight-bold); }
+      .x-prices dd { margin: 0; font: var(--weight-bold) 18px/1.2 var(--sans); font-variant-numeric: tabular-nums; color: var(--lg-red); }
+      .x-lg__range, .x-lg__sale, .x-lg__sos { margin: 0; font: var(--type-small); }
+      .x-lg__sale strong { font-weight: var(--weight-bold); color: #fff; }
+      .x-lg .x-wabtn { width: 100%; min-height: 46px; }
+      .x-lg a.x-closed svg { color: #128C4B; }
+      .x-lg__more { border-top: 1px solid rgba(232, 223, 192, 0.35); }
+      .x-lg__more summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: var(--tap);
+        font: var(--type-label);
+        font-weight: var(--weight-bold);
+        color: #fff;
+        cursor: pointer;
+        list-style: none;
+      }
+      .x-lg__more summary::-webkit-details-marker { display: none; }
+      .x-lg__more summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--dur-quick) var(--ease-out); }
+      .x-lg__more[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+      .x-lg__more summary:focus-visible { outline: 2px solid var(--lg-cream); outline-offset: 2px; border-radius: 4px; }
+      .x-lg__body { display: grid; gap: 14px; padding: 4px 0 12px; }
+      .x-lg__h3 { margin: 0; font: var(--type-label); text-transform: uppercase; letter-spacing: 0.06em; }
+      .x-prizes { list-style: none; margin: 0; padding: 0; display: grid; }
+      .x-prizes li {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px dashed rgba(232, 223, 192, 0.35);
+        font: var(--type-small);
+      }
+      .x-prizes li:last-child { border-bottom: 0; }
+      .x-prizes b { flex: none; font-weight: var(--weight-bold); color: #fff; font-variant-numeric: tabular-nums; text-align: right; }
+      .x-extra {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 14px;
+        border-radius: var(--r-m);
+        background: var(--lg-cream);
+        color: var(--lg-green);
+        box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+      }
+      .x-extra p { margin: 0; font: var(--type-small); }
+      .x-extra strong { font-weight: var(--weight-bold); color: var(--lg-red); }
+      .x-extra__txt { display: grid; gap: 6px; }
+      .x-extra__hint { font: var(--type-caption) !important; color: #4A4A3A; }
+      .x-thumb {
+        flex: none;
+        width: 84px;
+        aspect-ratio: 907 / 1236;
+        padding: 0;
+        border: 0;
+        border-radius: var(--r-s);
+        overflow: hidden;
+        background: var(--lg-cream);
+        box-shadow: 0 0 0 1px rgba(31, 77, 51, 0.3), 0 4px 10px -4px rgba(0, 0, 0, 0.4);
+        cursor: zoom-in;
+        transition: transform var(--dur-quick) var(--ease-out);
+      }
+      .x-thumb:hover { transform: rotate(-2deg) scale(1.04); }
+      .x-thumb:focus-visible { outline: 2px solid var(--lg-green); outline-offset: 3px; }
+      .x-thumb img, .x-poster img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+      .x-poster { width: 100%; aspect-ratio: 907 / 1236; max-height: calc(100dvh - 130px); margin: 0 auto; border-radius: var(--r-s); overflow: hidden; }
+      .x-modal--poster { width: min(460px, calc(100vw - 24px)); }
+      .x-lg__reyes { margin: 0; padding-top: 14px; border-top: 1px solid rgba(232, 223, 192, 0.35); font: var(--type-small); }
+      .x-lg__reyes strong { font-weight: var(--weight-bold); color: #fff; }
+      .x-lg__legal { margin: 0; font: var(--type-caption); opacity: 0.85; }
+      @media (min-width: 900px) {
+        .x-lg { grid-template-columns: 1fr 1.1fr; align-items: center; gap: 14px 32px; padding: 24px 24px 14px; }
+        .x-lg__logo img { width: 110px; }
+        .x-lg__more, .x-lg__legal { grid-column: 1 / -1; }
+        .x-thumb { width: 100px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .x-thumb, .x-thumb:hover { transform: none; transition: none; } }
+
+      /* Quini 6 Extraordinario de Navidad: same promo card in Quini 6's purple, orange and sky blue */
+      .x-lg--q6 {
+        --lg-red: #4B1478; --lg-green: #F04E23; --lg-cream: #F3ECFA; --q6-sky: #1EA7E1; --q6-deep: #2A0745;
+        background:
+          radial-gradient(2px 2px at 8% 20%, rgba(243, 236, 250, 0.55) 50%, transparent 51%),
+          radial-gradient(2px 2px at 30% 9%, rgba(243, 236, 250, 0.4) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 52% 30%, rgba(243, 236, 250, 0.5) 50%, transparent 51%),
+          radial-gradient(2px 2px at 74% 12%, rgba(243, 236, 250, 0.45) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 92% 34%, rgba(243, 236, 250, 0.5) 50%, transparent 51%),
+          radial-gradient(2px 2px at 16% 62%, rgba(243, 236, 250, 0.3) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 86% 70%, rgba(243, 236, 250, 0.35) 50%, transparent 51%),
+          radial-gradient(ellipse 60% 50% at 100% 0%, rgba(30, 167, 225, 0.25), transparent 70%),
+          linear-gradient(165deg, #5E1C93 0%, var(--lg-red) 50%, #330A55 100%);
+        background-color: var(--lg-red);
+        border-bottom-color: var(--q6-sky);
+      }
+      .x-lg--q6::before { background: repeating-linear-gradient(135deg, var(--lg-green) 0 10px, #fff 10px 13px, var(--q6-sky) 13px 23px, #fff 23px 26px); }
+      .x-lg--q6 .x-lg__logo { padding: 8px 10px; background: #3A0150; box-shadow: inset 0 0 0 1px rgba(30, 167, 225, 0.45), 0 4px 10px -5px rgba(0, 0, 0, 0.5); }
+      .x-lg--q6 .x-lg__logo img { width: 118px; }
+      .x-lg--q6 h2 { text-shadow: 0 1px 0 var(--q6-deep), 0 2px 0 var(--q6-deep); }
+      .x-q6__fest { margin: 0; font: var(--type-tag); font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: 0.06em; color: #FFB199; }
+      .x-lg--q6 .x-cd { background: var(--q6-deep); border-bottom-color: var(--lg-green); }
+      .x-lg--q6 .x-prices { grid-template-columns: 1fr; }
+      .x-lg--q6 .x-prices dt small { font-weight: var(--weight-regular); }
+      .x-lg--q6 .x-prices div { color: var(--lg-red); }
+      .x-lg--q6 .x-prices dd { color: #C4361A; }
+      .x-lg--q6 .x-lg__more { border-top-color: rgba(243, 236, 250, 0.35); }
+      .x-lg--q6 .x-prizes li { border-bottom-color: rgba(243, 236, 250, 0.35); }
+      .x-lg--q6 .x-prizes small { display: block; font: var(--type-caption); opacity: 0.85; }
+      .x-lg--q6 .x-lg__more summary:focus-visible { outline-color: var(--q6-sky); }
+      @media (min-width: 900px) { .x-lg--q6 .x-lg__logo img { width: 150px; } }
+
+      /* Descargar imagen: small, discreet button beside "Ver otro sorteo" */
+      .x-dlbtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: calc(var(--tap) + 4px); /* the cards' slight 3D tilt shortens it on screen */
+        padding: 0 14px;
+        border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+        border-radius: var(--r-pill);
+        background: transparent;
+        color: inherit;
+        font: var(--type-tag);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .x-dlbtn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+      .x-dlbtn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+      .x-dlbtn[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+      .x-dlbtn[hidden] { display: none; }
+      .x-wabtn-row:has(.x-dlbtn) { flex-wrap: wrap; align-items: center; gap: 10px; }
+      /* Offscreen copy of a card used to draw the PNG: flat, without its buttons and chips */
+      .x-capwrap { position: fixed; left: -10000px; top: 0; display: block !important; pointer-events: none; }
+      .x-capwrap > .x-g { transform: none !important; transition: none !important; }
+      .x-cap .x-gh, .x-cap .x-wabtn, .x-cap .chip, .x-cap .x-dlbtn { display: none !important; }
+      .x-dl-msg { margin: 0; font: var(--type-label); color: var(--text-secondary); }
+      .x-dl-img { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: contain; border-radius: var(--r-s); -webkit-touch-callout: default; }
+      .x-dl-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="x-wa-ico" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.480-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.6l6.02-1.58a11.3 11.3 0 0 0 5.42 1.38h.01c6.26 0 11.35-5.090 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/></symbol>
+    </svg>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero x-hero-compact">
+          <div class="x-scene" role="img" aria-label="Escena navideña: el logo de Lotería de la Ciudad entre un árbol de Navidad y Papá Noel, con lluvia de billetes y monedas">
+            <div class="x-rain" aria-hidden="true">
+              <span class="x-bill" style="--x:6%;--d:6.2s;--t:-0.5s;--r0:-20deg;--r1:160deg;--dx:14px;--sy:40px"></span>
+              <span class="x-bill" style="--x:14%;--d:7s;--t:-3.1s;--r0:15deg;--r1:-140deg;--dx:-10px;--sy:120px"></span>
+              <span class="x-bill" style="--x:22%;--d:5.6s;--t:-1.8s;--r0:-8deg;--r1:200deg;--dx:18px;--sy:70px"></span>
+              <span class="x-bill" style="--x:30%;--d:6.8s;--t:-4.6s;--r0:25deg;--r1:-120deg;--dx:-16px;--sy:150px"></span>
+              <span class="x-bill" style="--x:37%;--d:5.9s;--t:-2.4s;--r0:-30deg;--r1:150deg;--dx:12px;--sy:30px"></span>
+              <span class="x-bill" style="--x:44%;--d:7.4s;--t:-5.5s;--r0:10deg;--r1:-180deg;--dx:-8px;--sy:100px"></span>
+              <span class="x-bill" style="--x:51%;--d:6.1s;--t:-0.9s;--r0:-15deg;--r1:170deg;--dx:20px;--sy:160px"></span>
+              <span class="x-bill" style="--x:58%;--d:6.6s;--t:-3.8s;--r0:20deg;--r1:-150deg;--dx:-14px;--sy:55px"></span>
+              <span class="x-bill" style="--x:65%;--d:5.7s;--t:-2s;--r0:-25deg;--r1:130deg;--dx:10px;--sy:135px"></span>
+              <span class="x-bill" style="--x:72%;--d:7.2s;--t:-6s;--r0:5deg;--r1:-200deg;--dx:-18px;--sy:85px"></span>
+              <span class="x-bill" style="--x:80%;--d:6.3s;--t:-1.2s;--r0:-12deg;--r1:160deg;--dx:16px;--sy:25px"></span>
+              <span class="x-bill" style="--x:88%;--d:6.9s;--t:-4.1s;--r0:30deg;--r1:-130deg;--dx:-12px;--sy:110px"></span>
+              <span class="x-bill" style="--x:93%;--d:5.8s;--t:-2.8s;--r0:-18deg;--r1:190deg;--dx:-20px;--sy:60px"></span>
+              <span class="x-bill" style="--x:18%;--d:6.4s;--t:-5.2s;--r0:12deg;--r1:-160deg;--dx:8px;--sy:165px"></span>
+              <span class="x-coin" style="--x:26%;--d:4.8s;--t:-1s;--r0:0deg;--r1:360deg;--dx:6px;--sy:90px"></span>
+              <span class="x-coin" style="--x:47%;--d:5.2s;--t:-3.4s;--r0:0deg;--r1:-360deg;--dx:-6px;--sy:15px"></span>
+              <span class="x-coin" style="--x:68%;--d:4.6s;--t:-2.2s;--r0:0deg;--r1:360deg;--dx:4px;--sy:150px"></span>
+              <span class="x-coin" style="--x:85%;--d:5s;--t:-0.4s;--r0:0deg;--r1:-360deg;--dx:-4px;--sy:140px"></span>
+            </div>
+            <svg class="x-tree" viewBox="0 0 100 150" aria-hidden="true" focusable="false">
+              <rect x="44" y="128" width="12" height="16" fill="#6B3F1F" />
+              <polygon points="50,72 6,130 94,130" fill="#17663A" />
+              <polygon points="50,46 14,96 86,96" fill="#1C7440" />
+              <polygon points="50,22 22,66 78,66" fill="#22844A" />
+              <g fill="none" stroke="#FFC72C" stroke-width="1.6" stroke-linecap="round">
+                <path d="M32 56 Q50 66 68 52" />
+                <path d="M24 86 Q50 100 78 82" />
+                <path d="M14 120 Q50 134 86 114" />
+              </g>
+              <g>
+                <circle cx="36" cy="62" r="3.5" fill="#E53935" />
+                <circle cx="62" cy="58" r="3.5" fill="#7CCBF0" />
+                <circle cx="30" cy="92" r="3.5" fill="#FFC72C" />
+                <circle cx="56" cy="92" r="3.5" fill="#E53935" />
+                <circle cx="72" cy="86" r="3.5" fill="#7CCBF0" />
+                <circle cx="22" cy="124" r="3.5" fill="#E53935" />
+                <circle cx="46" cy="126" r="3.5" fill="#7CCBF0" />
+                <circle cx="68" cy="122" r="3.5" fill="#FFC72C" />
+                <circle cx="84" cy="124" r="3.5" fill="#E53935" />
+              </g>
+              <g>
+                <circle class="x-lt" cx="44" cy="40" r="2" fill="#FFE57A" />
+                <circle class="x-lt" cx="56" cy="46" r="2" fill="#FF8A80" />
+                <circle class="x-lt" cx="44" cy="76" r="2" fill="#B3E5FC" />
+                <circle class="x-lt" cx="64" cy="72" r="2" fill="#FFE57A" />
+                <circle class="x-lt" cx="36" cy="80" r="2" fill="#FF8A80" />
+                <circle class="x-lt" cx="28" cy="108" r="2" fill="#FFE57A" />
+                <circle class="x-lt" cx="50" cy="110" r="2" fill="#B3E5FC" />
+                <circle class="x-lt" cx="74" cy="104" r="2" fill="#FF8A80" />
+                <circle class="x-lt" cx="36" cy="128" r="2" fill="#FFE57A" />
+                <circle class="x-lt" cx="60" cy="130" r="2" fill="#B3E5FC" />
+              </g>
+              <rect x="16" y="132" width="18" height="13" rx="1.5" fill="#E53935" />
+              <rect x="23.5" y="132" width="3" height="13" fill="#FFC72C" />
+              <rect x="64" y="134" width="20" height="11" rx="1.5" fill="#7CCBF0" />
+              <rect x="72.5" y="134" width="3" height="11" fill="#FFFFFF" />
+              <polygon class="x-star" points="50.0,6.0 52.5,12.6 59.5,12.9 54.0,17.3 55.9,24.1 50.0,20.2 44.1,24.1 46.0,17.3 40.5,12.9 47.5,12.6" fill="#FFC72C" stroke="#FFE9A0" stroke-width="0.8" stroke-linejoin="round" />
+            </svg>
+            <div class="x-plate"><img src="logo2.png" alt="" /></div>
+            <svg class="x-santa" viewBox="0 0 100 150" aria-hidden="true" focusable="false">
+              <rect x="27" y="136" width="21" height="10" rx="4" fill="#1A1A1A" />
+              <rect x="52" y="136" width="21" height="10" rx="4" fill="#1A1A1A" />
+              <rect x="32" y="112" width="15" height="26" fill="#B71C1C" />
+              <rect x="53" y="112" width="15" height="26" fill="#B71C1C" />
+              <path d="M26 78 Q12 92 16 106" fill="none" stroke="#D32F2F" stroke-width="11" stroke-linecap="round" />
+              <circle cx="16" cy="106" r="6" fill="#FFFFFF" />
+              <circle cx="16" cy="112" r="5.5" fill="#1A1A1A" />
+              <path d="M74 78 Q90 72 90 56" fill="none" stroke="#D32F2F" stroke-width="11" stroke-linecap="round" />
+              <circle cx="90" cy="56" r="6" fill="#FFFFFF" />
+              <circle cx="90" cy="49" r="5.5" fill="#1A1A1A" />
+              <path d="M22 116 Q20 74 50 68 Q80 74 78 116 Z" fill="#D32F2F" />
+              <rect x="46" y="72" width="8" height="40" fill="#FFFFFF" />
+              <rect x="21" y="94" width="58" height="8" fill="#1A1A1A" />
+              <rect x="44" y="93" width="12" height="10" rx="1.5" fill="none" stroke="#FFC72C" stroke-width="2" />
+              <rect x="20" y="110" width="60" height="8" rx="4" fill="#FFFFFF" />
+              <circle cx="50" cy="48" r="13" fill="#F6C9A6" />
+              <path d="M35 50 Q34 84 50 86 Q66 84 65 50 Q58 60 50 60 Q42 60 35 50 Z" fill="#FFFFFF" />
+              <ellipse cx="44.5" cy="56" rx="6" ry="3" fill="#FFFFFF" />
+              <ellipse cx="55.5" cy="56" rx="6" ry="3" fill="#FFFFFF" />
+              <circle cx="50" cy="52.5" r="2.6" fill="#E79A86" />
+              <circle cx="45" cy="46" r="1.5" fill="#1A1A1A" />
+              <circle cx="55" cy="46" r="1.5" fill="#1A1A1A" />
+              <circle cx="41" cy="51" r="2.2" fill="#F2A7A0" opacity="0.7" />
+              <circle cx="59" cy="51" r="2.2" fill="#F2A7A0" opacity="0.7" />
+              <path d="M36 40 C40 24 60 16 76 22 C70 28 66 34 64 40 Z" fill="#D32F2F" />
+              <rect x="34" y="35" width="32" height="8" rx="4" fill="#FFFFFF" />
+              <circle cx="77" cy="23" r="5" fill="#FFFFFF" />
+            </svg>
+            <svg class="x-pile" viewBox="0 0 240 50" aria-hidden="true" focusable="false">
+              <defs>
+                <symbol id="x-b" viewBox="0 0 40 16">
+                  <rect x="0.5" y="0.5" width="39" height="15" rx="2" fill="#3FA052" stroke="#1F5E2C" />
+                  <rect x="3" y="3" width="34" height="10" rx="1" fill="none" stroke="#9ED8A5" stroke-width="0.8" />
+                  <circle cx="20" cy="8" r="3.5" fill="#B9E6BF" />
+                </symbol>
+                <symbol id="x-c" viewBox="0 0 12 12">
+                  <circle cx="6" cy="6" r="5.5" fill="#F5BD22" stroke="#8A5F00" />
+                  <circle cx="6" cy="6" r="3" fill="none" stroke="#FFF3B0" stroke-width="0.8" />
+                </symbol>
+              </defs>
+              <g class="x-pile1">
+                <use href="#x-b" x="4" y="35" width="40" height="15" transform="rotate(-5 24 42)" />
+                <use href="#x-b" x="36" y="36" width="40" height="15" transform="rotate(4 56 43)" />
+                <use href="#x-b" x="68" y="35" width="40" height="15" transform="rotate(-3 88 42)" />
+                <use href="#x-b" x="100" y="36" width="40" height="15" transform="rotate(6 120 43)" />
+                <use href="#x-b" x="132" y="35" width="40" height="15" transform="rotate(-4 152 42)" />
+                <use href="#x-b" x="164" y="36" width="40" height="15" transform="rotate(3 184 43)" />
+                <use href="#x-b" x="196" y="35" width="40" height="15" transform="rotate(-6 216 42)" />
+                <use href="#x-c" x="58" y="31" width="10" height="10" />
+                <use href="#x-c" x="176" y="31" width="10" height="10" />
+              </g>
+              <g class="x-pile2">
+                <use href="#x-b" x="26" y="25" width="40" height="15" transform="rotate(5 46 32)" />
+                <use href="#x-b" x="60" y="24" width="40" height="15" transform="rotate(-4 80 31)" />
+                <use href="#x-b" x="94" y="25" width="40" height="15" transform="rotate(3 114 32)" />
+                <use href="#x-b" x="128" y="24" width="40" height="15" transform="rotate(-6 148 31)" />
+                <use href="#x-b" x="162" y="25" width="40" height="15" transform="rotate(4 182 32)" />
+                <use href="#x-c" x="120" y="20" width="10" height="10" />
+              </g>
+              <g class="x-pile3">
+                <use href="#x-b" x="62" y="14" width="40" height="15" transform="rotate(-4 82 21)" />
+                <use href="#x-b" x="98" y="12" width="40" height="15" transform="rotate(5 118 19)" />
+                <use href="#x-b" x="134" y="14" width="40" height="15" transform="rotate(-3 154 21)" />
+                <use href="#x-c" x="104" y="6" width="10" height="10" />
+                <use href="#x-c" x="114" y="8" width="10" height="10" />
+              </g>
+            </svg>
+          </div>
+          <div class="hero__copy">
+            <p class="x-open" id="x-open" role="status" aria-live="polite" hidden><span class="chip chip--solid" id="x-open-chip"></span><span id="x-open-next"></span></p>
+            <span class="x-logo"><img src="logo2.png" alt="Lotería de la Ciudad, agencia oficial" /></span>
+            <p class="hero__eyebrow">¡Felices Fiestas! · Recoleta, CABA</p>
+            <h1>Agencia La Fortuna</h1>
+            <p class="hero__sub">Resultados de la quiniela, pozos de la semana y tu jugada por WhatsApp.</p>
+            <p class="hero__meta">Lunes a sábados de 8:00 a 20:50 · Domingos cerrado · Viamonte 1712, Recoleta</p>
+            <p class="hero__meta x-sunday" id="x-sunday" role="status" hidden>Hoy domingo estamos cerrados. Te esperamos el lunes desde las 8:00.</p>
+          </div>
+          <aside class="callout" aria-label="Hacé tu jugada">
+            <p class="callout__head">Sin hacer fila</p>
+            <p class="callout__lead"><strong>Mandanos tus números y te hacemos la jugada.</strong></p>
+            <a class="x-wa" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20hacer%20una%20jugada" target="_blank" rel="noopener">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>
+              Hacé tu jugada por WhatsApp
+            </a>
+            <p class="x-wa__num">WhatsApp 11 2863-1891</p>
+          </aside>
+        </section>
+
+        <section class="section" id="aviso" aria-label="Aviso feriado">
+          <div class="x-alert" role="note">
+            <p class="x-alert__head">Aviso feriado</p>
+            <p><strong>Martes 8 de diciembre CERRADO (feriado).</strong> No hay sorteos de quiniela.</p>
+            <p><strong>Lunes 7 de diciembre abrimos normal</strong>, con todos los sorteos.</p>
+          </div>
+        </section>
+
+        <section class="section" id="quiniela" data-nav="Quiniela">
+          <div class="head">
+            <p class="head__eyebrow">Quiniela · sábado 5 de diciembre de 2026</p>
+            <h2>Las cabezas del día, en nuestro cartel.</h2>
+            <p class="head__sub x-updated">Actualizado: sábado 5/12/2026, 21:30</p>
+          </div>
+          <div>
+            <p class="x-hint">Tocá un número para ver los 20 premios</p>
+            <p class="x-past" id="q-past" hidden><span class="chip chip--solid" id="q-past-label"></span><button type="button" class="x-histback" id="q-today">Volver a hoy</button></p>
+            <div class="x-signscroll">
+              <div class="x-sign" id="q-sign">
+                <img src="cartel_cabezas_sitio.jpg" width="1376" height="849" alt="Cartel de la agencia con las cabezas del día del sábado 5/12/2026: Ciudad, Provincia, Córdoba, Santa Fe, Entre Ríos, Uruguaya y Mendoza, en los sorteos Previa, Primera, Matutina, Vespertina y Nocturna" data-fecha="" />
+                <img src="cartel_2026-12-05.jpg" width="1376" height="849" alt="Cartel de la agencia con las cabezas del sábado 5/12/2026" data-fecha="2026-12-05" loading="lazy" hidden />
+                <img src="cartel_2026-12-04.jpg" width="1376" height="849" alt="Cartel de la agencia con las cabezas del viernes 4/12/2026" data-fecha="2026-12-04" loading="lazy" hidden />
+                <img src="cartel_2026-12-03.jpg" width="1376" height="849" alt="Cartel de la agencia con las cabezas del jueves 3/12/2026" data-fecha="2026-12-03" loading="lazy" hidden />
+                <img src="cartel_2026-12-02.jpg" width="1376" height="849" alt="Cartel de la agencia con las cabezas del miércoles 2/12/2026" data-fecha="2026-12-02" loading="lazy" hidden />
+                <img src="cartel_2026-12-01.jpg" width="1376" height="849" alt="Cartel de la agencia con las cabezas del martes 1/12/2026" data-fecha="2026-12-01" loading="lazy" hidden />
+                <img src="cartel_2026-11-30.jpg" width="1376" height="849" alt="Cartel de la agencia con las cabezas del lunes 30/11/2026" data-fecha="2026-11-30" loading="lazy" hidden />
+                <img src="cartel_2026-11-28.jpg" width="1376" height="849" alt="Cartel de la agencia con las cabezas del sábado 28/11/2026" data-fecha="2026-11-28" loading="lazy" hidden />
+                <img src="cartel_2026-11-27.jpg" width="1376" height="849" alt="Cartel de la agencia con las cabezas del viernes 27/11/2026" data-fecha="2026-11-27" loading="lazy" hidden />
+                <img src="cartel_2026-11-26.jpg" width="1376" height="849" alt="Cartel de la agencia con las cabezas del jueves 26/11/2026" data-fecha="2026-11-26" loading="lazy" hidden />
+                <img src="cartel_2026-11-25.jpg" width="1376" height="849" alt="Cartel de la agencia con las cabezas del miércoles 25/11/2026" data-fecha="2026-11-25" loading="lazy" hidden />
+              </div>
+            </div>
+            <p class="x-wabtn-row"><button type="button" class="x-histbtn" id="h-toggle" aria-expanded="false" aria-controls="h-panel"><span aria-hidden="true">📅</span> Ver resultados de otro día</button><button type="button" class="x-dlbtn" id="q-dl"><span aria-hidden="true">⬇</span> Descargar imagen</button><span aria-hidden="true" style="position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important"><img id="q-gif" src="cabezas_animada.gif" alt="" aria-hidden="true" width="1" height="1" style="width:1px!important;height:1px!important;max-width:1px!important;display:block!important" /></span></p>
+            <div class="x-hist" id="h-panel" hidden>
+              <div class="x-hist__top">
+                <p class="x-hist__title">Resultados anteriores · elegí la fecha</p>
+                <button type="button" class="x-histback" id="h-close">Volver</button>
+              </div>
+              <div class="x-dates" id="h-dates" role="group" aria-label="Fechas de los últimos 10 días de sorteo"></div>
+            </div>
+            <p class="x-wabtn-row"><a class="x-wabtn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20a%20la%20Quiniela" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá por WhatsApp</a></p>
+          </div>
+          <dialog class="x-modal" id="q-modal" aria-labelledby="q-modal-title">
+            <div class="x-modal__in">
+              <div class="x-modal__top">
+                <h3 class="x-modal__title" id="q-modal-title"></h3>
+                <button type="button" class="x-modal__close" id="q-modal-close" aria-label="Cerrar">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+              </div>
+              <div class="x-premios" id="q-premios"></div>
+            </div>
+          </dialog>
+        </section>
+
+        <section class="section" id="juegos" data-nav="Juegos">
+          <div class="head">
+            <p class="head__eyebrow">Juegos · últimos resultados</p>
+            <h2>Casi todos los pozos mayores quedaron vacantes.</h2>
+            <p class="head__sub">En el Quini 6 hubo ganadores en Revancha y Siempre Sale; el resto acumula para el próximo sorteo.</p>
+          </div>
+          <div class="cards">
+            <div class="x-g x-g--poceada">
+              <h3 class="x-g__logo"><img src="logo_poceada.png" alt="Quiniela Poceada (Ciudad)" /></h3>
+              <p class="x-price">Valor de la jugada <b>$2.000</b></p>
+              <p class="x-meta">Sorteo 9790 · sábado 05/12/2026 · Letras IURR</p>
+              <ul class="x-balls" aria-label="Números sorteados">
+                <li>04</li><li>11</li><li>28</li><li>29</li><li>34</li><li>35</li><li>39</li><li>48</li><li>63</li><li>65</li><li>68</li><li>70</li><li>72</li><li>79</li><li>84</li><li>86</li><li>87</li><li>94</li><li>97</li><li>99</li>
+              </ul>
+              <ul>
+                <li>8 aciertos: <strong>VACANTE</strong> <small class="muted">($1.090.032.675)</small></li>
+                <li>7 aciertos: 1 ganador, $4.793.688</li>
+                <li>6 aciertos: 14 ganadores, $199.737 c/u</li>
+              </ul>
+              <div class="x-pot">
+                <p class="x-pozo__game">Próximo pozo</p>
+                <p class="x-pozo__fig">$1.121.500.000</p>
+                <p class="x-pozo__when">Lunes 7/12</p>
+              </div>
+              <a class="x-wabtn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20a%20la%20Quiniela%20Poceada" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá por WhatsApp</a>
+            </div>
+            <div class="x-g x-g--lotoplus">
+              <h3 class="x-g__logo"><img src="logo_lotoplus.png" alt="Loto Plus" /></h3>
+              <p class="x-price">Valor de la jugada <b>$4.000</b></p>
+              <p class="x-meta">Sorteo 3941 · sábado 05/12/2026 · Número Plus 00</p>
+              <ul>
+                <li><span class="x-mod">Tradicional</span> · VACANTE, pozo $4.965.071.884
+                  <ul class="x-balls"><li>00</li><li>08</li><li>11</li><li>12</li><li>19</li><li>36</li></ul></li>
+                <li><span class="x-mod">Match</span> · VACANTE, $2.832.972.510
+                  <ul class="x-balls"><li>05</li><li>10</li><li>11</li><li>25</li><li>31</li><li>44</li></ul></li>
+                <li><span class="x-mod">Desquite</span> · VACANTE, $172.945.872
+                  <ul class="x-balls"><li>09</li><li>17</li><li>32</li><li>38</li><li>39</li><li>40</li></ul></li>
+                <li><span class="x-mod">Sale o Sale</span>
+                  <ul class="x-balls"><li>07</li><li>10</li><li>17</li><li>25</li><li>31</li><li>36</li></ul></li>
+              </ul>
+              <div class="x-pot">
+                <p class="x-pozo__game">Próximo pozo</p>
+                <p class="x-pozo__fig">$24.202.000.000</p>
+                <p class="x-pozo__when">Miércoles 9/12</p>
+              </div>
+              <a class="x-wabtn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20al%20Loto%20Plus" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá por WhatsApp</a>
+            </div>
+            <div class="x-g x-g--quini6">
+              <h3 class="x-g__logo"><img src="logo_quini6.png" alt="Quini 6" /></h3>
+              <p class="x-price">Valor de la jugada <b>$4.000</b></p>
+              <p class="x-meta">Sorteo 3432 · domingo 06/12/2026</p>
+              <ul>
+                <li><span class="x-mod">Tradicional</span> · 6 aciertos VACANTE
+                  <ul class="x-balls"><li>05</li><li>18</li><li>26</li><li>31</li><li>43</li><li>44</li></ul></li>
+                <li><span class="x-mod">La Segunda</span> · VACANTE
+                  <ul class="x-balls"><li>03</li><li>06</li><li>21</li><li>40</li><li>41</li><li>45</li></ul></li>
+                <li><span class="x-mod">Revancha</span> · 1 ganador, $5.791.808.923
+                  <ul class="x-balls"><li>00</li><li>04</li><li>09</li><li>12</li><li>20</li><li>28</li></ul></li>
+                <li><span class="x-mod">Siempre Sale</span> · 1 ganador con 6 aciertos, $511.603.452
+                  <ul class="x-balls"><li>12</li><li>14</li><li>18</li><li>22</li><li>28</li><li>34</li></ul></li>
+              </ul>
+              <div class="x-pot">
+                <p class="x-pozo__game">Próximo pozo</p>
+                <p class="x-pozo__fig">$5.500.000.000</p>
+                <p class="x-pozo__when">Miércoles 9/12</p>
+                <p class="x-pot__extra"><strong>Extraordinario de Navidad:</strong> Domingo 20/12, 21:15 · US$3 millones asegurados en Siempre Sale · Jugada completa $8.000</p>
+              </div>
+              <a class="x-wabtn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20al%20Quini%206" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá por WhatsApp</a>
+            </div>
+            <div class="x-g x-g--brinco">
+              <h3 class="x-g__logo"><img src="logo_brinco.png" alt="Brinco" /></h3>
+              <p class="x-price">Valor de la jugada <b>$1.500</b></p>
+              <p class="x-meta">Sorteo 1383 · domingo 06/12/2026</p>
+              <ul class="x-balls" aria-label="Números sorteados">
+                <li>00</li><li>01</li><li>04</li><li>08</li><li>10</li><li>22</li>
+              </ul>
+              <ul><li>Tradicional, 6 aciertos: <strong>VACANTE</strong></li></ul>
+              <div class="x-pot">
+                <p class="x-pozo__game">Próximo pozo</p>
+                <p class="x-pozo__fig">$950.000.000</p>
+                <p class="x-pozo__when">Domingo 13/12</p>
+              </div>
+              <a class="x-wabtn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20al%20Brinco" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá por WhatsApp</a>
+            </div>
+            <div class="x-g x-g--telekino">
+              <h3 class="x-g__logo"><img src="logo_telekino.png" alt="Telekino" /></h3>
+              <p class="x-price">Valor de la jugada <b>$4.000</b></p>
+              <p class="x-meta">Sorteo 2457 · domingo 06/12/2026</p>
+              <ul class="x-balls" aria-label="Números sorteados">
+                <li>02</li><li>05</li><li>06</li><li>07</li><li>08</li><li>09</li><li>11</li><li>12</li><li>13</li><li>15</li><li>17</li><li>20</li><li>21</li><li>24</li><li>25</li>
+              </ul>
+              <ul>
+                <li>15 aciertos: <strong>VACANTE</strong></li>
+              </ul>
+              <div class="x-pot">
+                <p class="x-pozo__game">Próximo pozo</p>
+                <p class="x-pozo__fig">$650.000.000</p>
+                <p class="x-pozo__when">Domingo 13/12</p>
+              </div>
+              <a class="x-wabtn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20al%20Telekino" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá por WhatsApp</a>
+            </div>
+            <div class="x-g x-g--loto5">
+              <h3 class="x-g__logo"><img src="logo_loto5plus.png" alt="Loto 5 Plus" /></h3>
+              <p class="x-price">Valor de la jugada <b>$1.200</b></p>
+              <p class="x-meta">Sorteo 1473 · sábado 05/12/2026</p>
+              <ul class="x-balls" aria-label="Números sorteados">
+                <li>05</li><li>20</li><li>21</li><li>24</li><li>34</li>
+              </ul>
+              <div class="x-pot">
+                <p class="x-pozo__game">Próximo pozo</p>
+                <p class="x-pozo__fig">$50.000.000</p>
+                <p class="x-pozo__when">Sábado 12/12</p>
+              </div>
+              <a class="x-wabtn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20al%20Loto%205%20Plus" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá por WhatsApp</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="navidad" data-nav="Navidad" aria-label="La Grande de la Ciudad, Sorteo Extraordinario de Navidad 2026">
+          <div class="x-lg">
+            <div class="x-lg__top">
+              <span class="x-lg__logo"><img src="LOGO_LA_GRANDE_NAVIDAD.svg" alt="La Grande de la Ciudad · Navidad" /></span>
+              <div>
+                <h2>$1.000 millones <span>· Sale o sale</span></h2>
+                <p class="x-lg__when"><strong>Sáb 26/12 · 21:00</strong></p>
+              </div>
+            </div>
+            <div class="x-lg__buy">
+              <dl class="x-prices">
+                <div><dt>Fracción</dt><dd>$7.000</dd></div>
+                <div><dt>Entero</dt><dd>$35.000</dd></div>
+              </dl>
+              <p class="x-cd" id="lg-cd" hidden><span id="lg-cd-head">Faltan </span><span id="lg-cd-grid"><b id="lg-d">–</b> d · <b id="lg-h">–</b> h · <b id="lg-m">–</b> min</span><span class="x-cd__today" id="lg-today" hidden>¡Hoy se sortea!</span></p>
+              <a class="x-wabtn" data-keep-icon href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20a%20La%20Grande%20de%20Navidad" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Pedí tu número por WhatsApp</a>
+            </div>
+            <details class="x-lg__more">
+              <summary>Ver premios y sorteo extra</summary>
+              <div class="x-lg__body">
+                <p class="x-lg__eyebrow">Sorteo Extraordinario de Navidad 2026 · Nº 6020</p>
+                <p class="x-lg__sos"><strong>Sale o sale:</strong> si el 1° premio queda vacante, los $1.000.000.000 van al primer ganador entre el 2° y el 20°.</p>
+                <p class="x-lg__range">Entero = 5 fracciones. Elegí tu número del 00000 al 99999.</p>
+                <p class="x-lg__sale"><strong>Venta hasta el 26/12 a las 20:30.</strong></p>
+                <p class="x-lg__h3">Otros premios</p>
+                <ul class="x-prizes">
+                  <li>2° premio <b>$100 millones</b></li>
+                  <li>3° premio <b>$80 millones</b></li>
+                  <li>4° y 5° premio <b>$40 millones</b></li>
+                  <li>Del 6° al 20° <b>$20 a $5 millones</b></li>
+                  <li>Más terminaciones de 1 y 2 cifras</li>
+                </ul>
+                <div class="x-extra">
+                  <button type="button" class="x-thumb" id="lg-thumb" aria-haspopup="dialog" aria-label="Ampliar el afiche del Sorteo extra">
+                    <img src="Sorteo_extra_navidad_2026.jpg" width="907" height="1332" alt="" />
+                  </button>
+                  <div class="x-extra__txt">
+                    <p><strong>Sorteo extra: 5 premios de $20.000.000.</strong></p>
+                    <p>Comprando 5 fracciones o más en la misma compra, nominada con tu DNI. Se sortea el 16/01/2027.</p>
+                    <p class="x-extra__hint">Tocá el afiche para agrandarlo.</p>
+                  </div>
+                </div>
+                <p class="x-lg__reyes">Y en Reyes: <strong>La Grande de Reyes</strong>, sábado 16/01/2027 21:00, primer premio <strong>$200 millones</strong> · fracción <strong>$3.500</strong> · entero <strong>$17.500</strong>.</p>
+              </div>
+            </details>
+            <p class="x-lg__legal">Mayores de 18. Jugá con responsabilidad.</p>
+          </div>
+          <dialog class="x-modal x-modal--poster" id="lg-modal" aria-labelledby="lg-modal-title">
+            <div class="x-modal__in">
+              <div class="x-modal__top">
+                <h3 class="x-modal__title" id="lg-modal-title">Sorteo extra de Navidad</h3>
+                <button type="button" class="x-modal__close" id="lg-modal-close" aria-label="Cerrar">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+              </div>
+              <div class="x-poster"><img src="Sorteo_extra_navidad_2026.jpg" width="907" height="1332" alt="Afiche oficial: Participá del Sorteo extra, 5 premios de $20.000.000 con 5 fracciones nominadas en la misma compra" loading="lazy" /></div>
+            </div>
+          </dialog>
+        </section>
+
+        <section class="section" id="quini-navidad" data-nav="Quini Navidad" aria-label="Quini 6, Sorteo Extraordinario de Navidad 2026">
+          <div class="x-lg x-lg--q6">
+            <div class="x-lg__top">
+              <span class="x-lg__logo"><img src="logo_quini6.png" alt="Quini 6" /></span>
+              <div>
+                <p class="x-q6__fest"><span aria-hidden="true">🎄</span> Extraordinario de Navidad</p>
+                <h2>US$ 3.000.000 <span>asegurados en el Siempre Sale</span></h2>
+                <p class="x-lg__when"><strong>Dom 20/12 · 21:15 · Sorteo Nº 3436</strong></p>
+              </div>
+            </div>
+            <div class="x-lg__buy">
+              <dl class="x-prices">
+                <div><dt>Jugada única <small>(por única vez)</small></dt><dd>$8.000</dd></div>
+              </dl>
+              <p class="x-cd" id="q6-cd" hidden><span id="q6-cd-head">Faltan </span><span id="q6-cd-grid"><b id="q6-d">–</b> d · <b id="q6-h">–</b> h · <b id="q6-m">–</b> min</span><span class="x-cd__today" id="q6-today" hidden>¡Hoy se sortea!</span></p>
+              <p class="x-lg__sale"><strong>Domingo estamos cerrados:</strong> jugalo hasta el sábado 19/12 a las 20:50.</p>
+              <a class="x-wabtn" data-keep-icon href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20al%20Quini%206%20Extraordinario%20de%20Navidad" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá tu Quini por WhatsApp</a>
+            </div>
+            <details class="x-lg__more">
+              <summary>Ver pozos</summary>
+              <div class="x-lg__body">
+                <ul class="x-prizes">
+                  <li><span>Tradicional <small>asegurados</small></span> <b>$1.100 millones</b></li>
+                  <li>La Segunda <b>$1.100 millones</b></li>
+                  <li>Revancha <b>$800 millones</b></li>
+                  <li><span>Siempre Sale <small>Se paga en pesos, impuestos cubiertos, al dólar vendedor Banco Nación del 18/12.</small></span> <b>US$ 3.000.000</b></li>
+                </ul>
+              </div>
+            </details>
+            <p class="x-lg__legal">Mayores de 18. Jugá con responsabilidad.</p>
+          </div>
+        </section>
+
+        <section class="section" id="contacto" data-nav="Contacto">
+          <div class="head">
+            <h2>Estamos en Viamonte 1712, abierto de lunes a sábados.</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Horario</h3>
+              <p class="quote">Lunes a sábados de 8:00 a 20:50 · Domingos cerrado.</p>
+              <p class="fineprint">Martes 8 de diciembre cerrado por feriado.</p>
+            </div>
+            <div>
+              <h3>Dirección</h3>
+              <p>Viamonte 1712, Recoleta, CABA.</p>
+            </div>
+            <div>
+              <h3>WhatsApp</h3>
+              <p class="quote">11 2863-1891</p>
+              <p>Te hacemos la jugada por WhatsApp.</p>
+            </div>
+          </div>
+          <iframe
+            class="x-mapframe"
+            src="https://www.google.com/maps?q=Viamonte%201712%2C%20Ciudad%20Aut%C3%B3noma%20de%20Buenos%20Aires%2C%20Argentina&amp;output=embed"
+            title="Mapa: Viamonte 1712, Recoleta"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <div class="links">
+            <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Viamonte%201712%2C%20Ciudad%20Aut%C3%B3noma%20de%20Buenos%20Aires%2C%20Argentina" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="btn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20hacer%20una%20jugada" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <div class="x-footinfo">
+          <span class="x-footlogo"><img src="logo2.png" alt="Lotería de la Ciudad" /></span>
+          <p><strong>Agencia La Fortuna · Agencia oficial de Lotería de la Ciudad.</strong> ¡Felices Fiestas!</p>
+          <p>Viamonte 1712, Recoleta, CABA · WhatsApp 11 2863-1891</p>
+          <p>Lunes a sábados de 8:00 a 20:50 · Domingos cerrado</p>
+          <p>Información de carácter informativo; ante cualquier diferencia vale el extracto oficial.</p>
+          <p>Jugar compulsivamente es perjudicial para la salud. Solo mayores de 18 años.</p>
+        </div>
+        <nav aria-label="Volver a las secciones" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+
+    <a class="x-fab" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20hacer%20una%20jugada" target="_blank" rel="noopener" aria-label="Hacé tu jugada por WhatsApp">
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>
+    </a>
+
+    <script type="application/json" id="x-historial-data" src="historial10.json"></script>
+    <script type="application/json" id="x-historial-juegos-data" src="historial_juegos.json"></script>
+    <script>
+      // Resultados de la quiniela: reemplazá estos números cada día (20 premios por sorteo, en orden).
+      var RESULTADOS = {
+        "Ciudad": {
+          "Previa": "5352 1003 7723 0978 7556 2545 9186 1314 3439 4104 1637 5566 9835 5289 7313 8825 8639 3682 7941 9311",
+          "Primera": "6964 7863 6839 4987 0859 2020 2524 2018 1553 1060 9944 1070 7053 1898 3941 2743 2868 8070 9901 6666",
+          "Matutina": "0142 1460 5196 0710 3472 4427 3170 0525 0884 6431 6552 4771 3455 8729 7054 5285 9988 2309 5193 9617",
+          "Vespertina": "3476 6926 3607 0619 3833 5453 7667 3310 8837 4674 4865 7506 8763 0055 9803 7586 0496 0116 6005 1817",
+          "Nocturna": "3672 1704 3579 8428 8565 2684 1034 8039 0029 3363 7397 0387 1799 5963 7148 6568 9770 6935 0297 7986"
+        },
+        "Provincia": {
+          "Previa": "1089 0362 1581 1668 7414 6407 7434 8789 8007 9995 8745 6926 4259 5389 7605 9004 6942 0863 0906 4297",
+          "Primera": "6410 6337 2373 8639 0799 4950 5302 9898 3519 9759 8496 0857 8914 0739 0197 2411 6519 8744 0560 0348",
+          "Matutina": "9485 0674 0622 8280 5442 8609 8810 1376 0607 4510 5805 1369 0129 9348 2009 6287 1484 1796 5378 9548",
+          "Vespertina": "8164 0004 6700 4929 5943 5786 4948 5109 5914 9874 4668 9800 9316 1344 5990 2737 1608 5312 8981 4219",
+          "Nocturna": "3747 8411 6986 3476 6833 5813 6745 0941 3411 1001 5830 8978 2301 8875 4775 9817 7890 5697 4997 3348"
+        },
+        "Córdoba": {
+          "Previa": "2606 9449 8441 2955 9348 0841 1070 8032 0149 3242 6968 8152 9784 2146 3134 5945 2309 7995 2407 5204",
+          "Primera": "7298 0513 0001 4213 4922 6855 9880 0664 0291 7417 7661 5807 6876 1772 6010 3741 5360 9894 5475 0102",
+          "Matutina": "2566 5765 2979 2808 1658 7837 2381 4105 3620 2330 7053 4727 2070 7148 7163 6502 6043 1109 4823 9484",
+          "Vespertina": "6551 0300 7705 1484 8757 1470 1064 8023 5723 0976 9786 2111 0653 2111 3124 3375 4707 4314 3972 5649",
+          "Nocturna": "1864 9550 2613 2889 5362 9970 3277 2501 8737 0646 1823 2410 5075 8550 9762 2457 8485 8513 8429 6514"
+        },
+        "Santa Fe": {
+          "Previa": "6339 6078 1834 2259 1862 7779 9716 3239 9707 7438 2211 5940 8578 4876 6023 8016 3858 6398 9807 1796",
+          "Primera": "7690 9161 5952 9142 5084 8515 5059 1964 3459 3169 8221 0872 8577 5835 3485 1779 1908 0734 6009 5594",
+          "Matutina": "3017 6273 4573 2422 9271 0538 4978 7266 3699 2527 6503 9051 5136 4074 6736 9330 6213 8604 1585 2212",
+          "Vespertina": "9001 6240 2539 3498 2075 4152 1487 1276 8428 3193 9820 0076 0877 8067 8066 5620 7054 9068 4638 7327",
+          "Nocturna": "2219 6607 5357 8555 5528 7018 4474 8839 9704 6025 3864 0623 2538 7319 2470 7170 6062 9745 5318 0213"
+        },
+        "Entre Ríos": {
+          "Previa": "5341 5127 4653 8403 7300 9244 8362 7797 6838 8827 2787 4135 7920 7475 2988 7447 7124 6632 3126 9114",
+          "Primera": "3121 0864 3888 4378 4416 3131 5358 0415 7548 2943 9600 6076 1101 6056 4451 3668 7739 7915 3216 8829",
+          "Matutina": "1794 2124 5939 5598 7097 4480 4692 1892 8046 5626 9191 7488 6998 5971 6082 9610 0964 6740 2213 2539",
+          "Vespertina": "8478 7437 3030 0634 3890 4751 0527 1923 3558 8456 8645 9780 2258 2485 2291 2114 0589 6315 0686 6993",
+          "Nocturna": "5022 9622 7102 7692 4235 9330 1648 2327 5388 6959 4893 6727 2476 5782 7101 2421 3245 7965 0692 9840"
+        },
+        "Mendoza": {
+          "Previa": "0287 6927 1009 8160 4376 4109 8054 4017 7729 7446 6526 3199 1961 9799 7179 9881 7908 0849 3274 8266",
+          "Primera": "3060 9921 6281 2156 1557 0400 6828 0734 5484 3374 1548 7288 3161 9767 2621 8131 5322 7074 5101 8881",
+          "Matutina": "2827 9603 6521 3068 2038 6567 0212 5053 1595 5217 5101 1397 8369 4708 2220 2432 2577 1944 7131 9263",
+          "Vespertina": "9066 0014 7979 0604 7055 8141 5349 3643 8382 1040 9959 2668 8544 1800 3334 9728 2529 1773 1702 0783",
+          "Nocturna": "9354 1804 0247 5791 1794 0852 7780 4658 3980 9400 0553 8551 1414 3481 5944 9578 9221 1350 6522 6013"
+        },
+        "Uruguaya": {
+          "Nocturna": "3107 3840 3102 3041 3699 3165 3808 3310 3900 3235 3753 3502 3873 3210 3154 3613 3222 3008 3523 3069"
+        }
+      };
+      var SORTEOS = ["Previa", "Primera", "Matutina", "Vespertina", "Nocturna"];
+
+      var FECHA = "05/12/2026";
+
+      // Resultados anteriores: últimos 10 días de sorteo (20 premios por lotería y turno), de historial10.json.
+      const HISTORIAL = (function () {
+        try { return JSON.parse(document.getElementById("x-historial-data").textContent || "{}") || {}; } catch (e) { return {}; }
+      })();
+
+      (function () {
+        // Celdas del cartel, en píxeles sobre la imagen de 1376x849.
+        var W = 1376, H = 849;
+        var COLS = {
+          Previa: [295, 495], Primera: [495, 700], Matutina: [700, 905],
+          Vespertina: [905, 1110], Nocturna: [1110, 1315]
+        };
+        var ROWS = [
+          { lot: "Ciudad", name: "Lotería de la Ciudad", y: [187, 255] },
+          { lot: "Provincia", name: "Lotería de la Provincia", y: [268, 335] },
+          { lot: "Córdoba", name: "Lotería de Córdoba", y: [349, 415] },
+          { lot: "Santa Fe", name: "Lotería de Santa Fe", y: [430, 497] },
+          { lot: "Entre Ríos", name: "Lotería de Entre Ríos", y: [510, 578] },
+          { lot: "Uruguaya", name: "Lotería Uruguaya", y: [591, 658], only: ["Matutina", "Nocturna"] },
+          { lot: "Mendoza", name: "Lotería de Mendoza", y: [671, 739] }
+        ];
+
+        var sign = document.getElementById("q-sign");
+        var modal = document.getElementById("q-modal");
+        var title = document.getElementById("q-modal-title");
+        var box = document.getElementById("q-premios");
+        var cells = [];
+        var pct = function (v, t) { return (v / t * 100).toFixed(3) + "%"; };
+
+        function nums(lot, draw) {
+          var r = RESULTADOS[lot] && RESULTADOS[lot][draw];
+          var n = r ? String(r).trim().split(/\s+/) : [];
+          return n.length === 20 ? n : null;
+        }
+
+        function list(n, from) {
+          return '<ol start="' + (from + 1) + '">' + n.slice(from, from + 10).map(function (v, i) {
+            var pos = from + i + 1;
+            return '<li' + (pos === 1 ? ' class="is-cabeza"' : "") + '><span class="x-premios__pos">' +
+              (pos === 1 ? "1 · Cabeza" : pos) + '</span><span class="x-premios__num">' + v + "</span></li>";
+          }).join("") + "</ol>";
+        }
+
+        var fecha = FECHA;
+
+        function open(row, draw, n) {
+          title.textContent = row.name + " · " + draw + " · " + fecha;
+          box.innerHTML = list(n, 0) + list(n, 10);
+          if (modal.showModal) modal.showModal(); else modal.setAttribute("open", "");
+        }
+
+        // Números de una fecha del HISTORIAL (celdas vacías: null).
+        function histNums(f, lot, draw) {
+          var a = HISTORIAL[f] && HISTORIAL[f][draw] && HISTORIAL[f][draw][lot];
+          if (!a || !a.length) return null;
+          var n = a.map(function (v) { return v != null && String(v).trim() !== "" ? String(v).trim() : "—"; });
+          while (n.length < 20) n.push("—");
+          return n.some(function (v) { return v !== "—"; }) ? n.slice(0, 20) : null;
+        }
+
+        // f vacío = hoy (RESULTADOS); si no, una fecha AAAA-MM-DD del HISTORIAL.
+        function build(f) {
+          [].forEach.call(sign.querySelectorAll(".x-hot"), function (b) { b.remove(); });
+          cells = [];
+          ROWS.forEach(function (row) {
+          SORTEOS.forEach(function (draw) {
+            if (row.only && row.only.indexOf(draw) < 0) return;
+            var n = f ? histNums(f, row.lot, draw) : nums(row.lot, draw);
+            if (!n) return;
+            var x = COLS[draw];
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "x-hot";
+            b.setAttribute("aria-label", "Ver 20 premios " + row.lot + " " + draw);
+            b.style.left = pct(x[0], W);
+            b.style.width = pct(x[1] - x[0], W);
+            b.style.top = pct(row.y[0], H);
+            b.style.height = pct(row.y[1] - row.y[0], H);
+            b.addEventListener("click", function () { open(row, draw, n); });
+            sign.appendChild(b);
+            cells.push({ row: row, draw: draw, n: n });
+          });
+          });
+        }
+        build("");
+
+        var past = document.getElementById("q-past");
+        var pastLabel = document.getElementById("q-past-label");
+        var DL = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+        window.xSignShow = function (f) {
+          var p = f ? f.split("-") : null;
+          fecha = p ? p[2] + "/" + p[1] + "/" + p[0] : FECHA;
+          [].forEach.call(sign.querySelectorAll("img"), function (im) { im.hidden = (im.dataset.fecha || "") !== (f || ""); });
+          build(f || "");
+          if (p) pastLabel.textContent = "Mostrando: " + DL[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + " " + (+p[2]) + "/" + (+p[1]) + "/" + p[0];
+          past.hidden = !p;
+        };
+        document.getElementById("q-today").addEventListener("click", function () {
+          window.xSignShow("");
+          if (window.xDatesReset) window.xDatesReset();
+        });
+
+        // Phones: the buttons are hidden, so a tap on the sign opens the cell it lands on.
+        sign.addEventListener("click", function (e) {
+          if (e.target.closest(".x-hot")) return;
+          var r = sign.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width * W, py = (e.clientY - r.top) / r.height * H;
+          for (var i = 0; i < cells.length; i++) {
+            var c = cells[i], x = COLS[c.draw];
+            if (px >= x[0] && px < x[1] && py >= c.row.y[0] - 6 && py < c.row.y[1] + 7) {
+              open(c.row, c.draw, c.n);
+              return;
+            }
+          }
+        });
+
+        function close() { if (modal.close) modal.close(); else modal.removeAttribute("open"); }
+        document.getElementById("q-modal-close").addEventListener("click", close);
+        modal.addEventListener("click", function (e) {
+          // The inner panel fills the dialog, so a click on the dialog itself is on the backdrop.
+          if (e.target === modal) close();
+        });
+      })();
+
+      (function () {
+        var TURNOS = [["Previa", "La Previa"], ["Primera", "La Primera"], ["Matutina", "Matutina"], ["Vespertina", "Vespertina"], ["Nocturna", "Nocturna"]];
+        var LOTS = [
+          ["Ciudad", "Lotería de la Ciudad"], ["Provincia", "Lotería de la Provincia"], ["Córdoba", "Lotería de Córdoba"],
+          ["Santa Fe", "Lotería de Santa Fe"], ["Entre Ríos", "Lotería de Entre Ríos"], ["Uruguaya", "Lotería Uruguaya"], ["Mendoza", "Lotería de Mendoza"]
+        ];
+        var DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+        var DIAS_L = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+        var toggle = document.getElementById("h-toggle");
+        var panel = document.getElementById("h-panel");
+        var dates = document.getElementById("h-dates");
+        var modal = document.getElementById("q-modal");
+        var title = document.getElementById("q-modal-title");
+        var box = document.getElementById("q-premios");
+
+        function parts(f) { var p = f.split("-"); return { y: +p[0], m: +p[1], d: +p[2], dd: p[2], mm: p[1], wd: new Date(+p[0], +p[1] - 1, +p[2]).getDay() }; }
+        function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+        function get(f, t, l) {
+          var a = HISTORIAL[f] && HISTORIAL[f][t] && HISTORIAL[f][t][l];
+          if (!a || !a.length) return null;
+          for (var i = 0; i < a.length; i++) if (String(a[i]).trim() !== "") return a;
+          return null;
+        }
+        function list(n, from) {
+          var h = '<ol start="' + (from + 1) + '">';
+          for (var i = from; i < from + 10; i++) {
+            var pos = i + 1, v = n[i] != null && String(n[i]).trim() !== "" ? String(n[i]) : "—";
+            h += "<li" + (pos === 1 ? ' class="is-cabeza"' : "") + '><span class="x-premios__pos">' + (pos === 1 ? "1 · Cabeza" : pos) +
+              '</span><span class="x-premios__num">' + esc(v) + "</span></li>";
+          }
+          return h + "</ol>";
+        }
+
+        var keys = Object.keys(HISTORIAL).sort().reverse();
+        keys.forEach(function (f) {
+          var p = parts(f);
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "x-date";
+          b.setAttribute("aria-pressed", "false");
+          b.dataset.fecha = f;
+          b.textContent = DIAS[p.wd] + " " + p.dd + "/" + p.mm;
+          b.setAttribute("aria-label", DIAS_L[p.wd] + " " + p.d + "/" + p.m + "/" + p.y);
+          dates.appendChild(b);
+        });
+
+        dates.style.setProperty("--x-rows", String(Math.max(1, Math.ceil(keys.length / 2))));
+
+        function mark(f) {
+          [].forEach.call(dates.children, function (b) { b.setAttribute("aria-pressed", b.dataset.fecha === f ? "true" : "false"); });
+        }
+        window.xDatesReset = function () { mark(""); };
+
+        dates.addEventListener("click", function (e) {
+          var b = e.target.closest(".x-date");
+          if (!b) return;
+          mark(b.dataset.fecha);
+          window.xSignShow(b.dataset.fecha);
+          panel.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
+          document.getElementById("q-sign").scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        function setOpen(o) {
+          panel.hidden = !o;
+          toggle.setAttribute("aria-expanded", o ? "true" : "false");
+          if (o) {
+            var first = dates.querySelector('[aria-pressed="true"]') || dates.firstElementChild;
+            if (first) first.focus({ preventScroll: true });
+            panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } else {
+            toggle.focus({ preventScroll: true });
+          }
+        }
+        toggle.addEventListener("click", function () { setOpen(panel.hidden); });
+        document.getElementById("h-close").addEventListener("click", function () { setOpen(false); });
+      })();
+
+      // Today's sign: the latest draw's column pulses for 90 minutes after the draw, then stays still.
+      (function () {
+        var sign = document.getElementById("q-sign");
+        var img = sign && sign.querySelector('img[data-fecha=""]');
+        if (!img) return;
+        var W = 1376, H = 849, CW = 196, CH = 62;
+        var CX = { Previa: 393, Primera: 598, Matutina: 800, Vespertina: 1004, Nocturna: 1209 };
+        var DRAW_MIN = { Previa: 10 * 60 + 15, Primera: 12 * 60, Matutina: 15 * 60, Vespertina: 18 * 60, Nocturna: 21 * 60 };
+        var ROW_Y = [192, 272, 352, 433, 514, 594, 676, 757];
+        var showingToday = true;
+        var layer = document.createElement("div");
+        layer.className = "x-blink";
+        layer.setAttribute("aria-hidden", "true");
+        layer.hidden = true;
+        sign.insertBefore(layer, sign.querySelector(".x-hot"));
+        var builtFor = "";
+
+        // Buenos Aires wall clock: date (DD/MM/YYYY), weekday and minutes since midnight.
+        function baNow() {
+          var d = new Date();
+          try {
+            var o = {};
+            new Intl.DateTimeFormat("en-GB", { timeZone: "America/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", weekday: "short" })
+              .formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+            var wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday);
+            if (o.year && wd >= 0) return { date: o.day + "/" + o.month + "/" + o.year, wd: wd, min: (+o.hour % 24) * 60 + (+o.minute) + (+o.second) / 60 };
+          } catch (e) {}
+          var u = new Date(d.getTime() - 3 * 3600 * 1000);
+          var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+          return { date: pad(u.getUTCDate()) + "/" + pad(u.getUTCMonth() + 1) + "/" + u.getUTCFullYear(), wd: u.getUTCDay(), min: u.getUTCHours() * 60 + u.getUTCMinutes() + u.getUTCSeconds() / 60 };
+        }
+
+        function latestDraw() {
+          var last = null;
+          SORTEOS.forEach(function (t) {
+            for (var lot in RESULTADOS) {
+              var r = RESULTADOS[lot] && RESULTADOS[lot][t];
+              if (r && String(r).trim() !== "") { last = t; break; }
+            }
+          });
+          return last;
+        }
+
+        function build(draw) {
+          if (builtFor === draw) return;
+          builtFor = draw;
+          layer.innerHTML = "";
+          var src = img.currentSrc || img.src;
+          var x0 = CX[draw] - CW / 2;
+          ROW_Y.forEach(function (y) {
+            var c = document.createElement("div");
+            c.className = "x-blink__cell";
+            c.style.left = (x0 / W * 100) + "%";
+            c.style.top = (y / H * 100) + "%";
+            c.style.width = (CW / W * 100) + "%";
+            c.style.height = (CH / H * 100) + "%";
+            c.style.backgroundImage = 'url("' + src.replace(/"/g, "%22") + '")';
+            c.style.backgroundSize = (W / CW * 100) + "% " + (H / CH * 100) + "%";
+            c.style.backgroundPosition = (x0 / (W - CW) * 100) + "% " + (y / (H - CH) * 100) + "%";
+            layer.appendChild(c);
+          });
+        }
+
+        function check() {
+          var on = false, draw = null;
+          if (showingToday && !img.hidden) {
+            var n = baNow();
+            draw = latestDraw();
+            if (n.date === FECHA && n.wd >= 1 && n.wd <= 6 && draw) {
+              var start = DRAW_MIN[draw];
+              on = n.min >= start && n.min < start + 90;
+            }
+          }
+          if (on) build(draw);
+          layer.hidden = !on;
+          window.xSignBlink = on;
+          if (typeof window.xSignBlinkChange === "function") window.xSignBlinkChange(on);
+        }
+
+        var show = window.xSignShow;
+        if (typeof show === "function") {
+          window.xSignShow = function (f) {
+            show.apply(this, arguments);
+            showingToday = !f;
+            check();
+          };
+        }
+        check();
+        setInterval(check, 30000);
+      })();
+    </script>
+    <script>
+      // Últimos 10 sorteos de cada juego, del más nuevo al más viejo, de historial_juegos.json.
+      const HISTORIAL_JUEGOS = (function () {
+        try { return JSON.parse(document.getElementById("x-historial-juegos-data").textContent || "{}") || {}; } catch (e) { return {}; }
+      })();
+
+      (function () {
+        var CARDS = {
+          "x-g--poceada": "Quiniela Poceada", "x-g--lotoplus": "Loto Plus", "x-g--quini6": "Quini 6",
+          "x-g--brinco": "Brinco", "x-g--telekino": "Telekino", "x-g--loto5": "Loto 5 Plus"
+        };
+        var DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+        var DIAS_L = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+        function parts(f) { var p = f.split("-"); return { y: p[0], m: +p[1], d: +p[2], dd: p[2], mm: p[1], wd: new Date(+p[0], +p[1] - 1, +p[2]).getDay() }; }
+        function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+        function render(draw) {
+          var names = Object.keys(draw.modalidades);
+          var named = names.length > 1 || names[0] !== "Números";
+          var balls = function (n) { return '<ul class="x-balls">' + n.map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("") + "</ul>"; };
+          var h;
+          if (named) {
+            h = '<ul aria-label="Números sorteados">' + names.map(function (k) {
+              return '<li><span class="x-mod">' + esc(k) + "</span>" + balls(draw.modalidades[k]) + "</li>";
+            }).join("") + "</ul>";
+          } else {
+            h = balls(draw.modalidades[names[0]]).replace('<ul class="x-balls">', '<ul class="x-balls" aria-label="Números sorteados">');
+          }
+          var res = String(draw.resultado || "").split(/;\s*/).filter(Boolean);
+          if (res.length) h += "<ul>" + res.map(function (r) { return "<li>" + esc(r).replace(/VACANTE/g, "<strong>VACANTE</strong>") + "</li>"; }).join("") + "</ul>";
+          return h;
+        }
+
+        Object.keys(CARDS).forEach(function (cls) {
+          var card = document.querySelector(".cards > ." + cls);
+          var draws = HISTORIAL_JUEGOS[CARDS[cls]];
+          if (!card || !draws || !draws.length) return;
+          var meta = card.querySelector(".x-meta");
+          var pot = card.querySelector(".x-pot");
+          if (!meta || !pot) return;
+
+          // Wrap what sits between the meta line and the Próximo pozo block, so it can be swapped.
+          var res = document.createElement("div");
+          res.className = "x-gres";
+          res.setAttribute("aria-live", "polite");
+          while (meta.nextElementSibling && meta.nextElementSibling !== pot) res.appendChild(meta.nextElementSibling);
+          card.insertBefore(res, pot);
+          var latestHTML = res.innerHTML, latestMeta = meta.textContent;
+
+          var gh = document.createElement("div");
+          gh.className = "x-gh";
+          var row = document.createElement("p");
+          row.className = "x-gh__row";
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "x-gbtn";
+          btn.setAttribute("aria-expanded", "false");
+          btn.innerHTML = '<span aria-hidden="true">📅</span> Ver otro sorteo';
+          var back = document.createElement("button");
+          back.type = "button";
+          back.className = "x-histback x-gback";
+          back.textContent = "Volver al último";
+          back.hidden = true;
+          row.appendChild(btn);
+          row.appendChild(back);
+          var dates = document.createElement("div");
+          dates.className = "x-dates x-gdates";
+          dates.setAttribute("role", "group");
+          dates.setAttribute("aria-label", "Últimos " + draws.length + " sorteos de " + CARDS[cls]);
+          dates.hidden = true;
+          dates.style.setProperty("--x-rows", String(Math.max(1, Math.ceil(draws.length / 2))));
+          draws.forEach(function (dr, i) {
+            var p = parts(dr.fecha);
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "x-gdate";
+            b.dataset.i = String(i);
+            b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+            b.textContent = DIAS[p.wd] + " " + p.dd + "/" + p.mm + " · Nº " + dr.sorteo;
+            b.setAttribute("aria-label", "Sorteo " + dr.sorteo + ", " + DIAS_L[p.wd] + " " + p.d + "/" + p.m + "/" + p.y);
+            dates.appendChild(b);
+          });
+          gh.appendChild(row);
+          gh.appendChild(dates);
+          card.insertBefore(gh, pot);
+          btn.setAttribute("aria-controls", (dates.id = cls + "-dates"));
+
+          function setOpen(o) {
+            dates.hidden = !o;
+            btn.setAttribute("aria-expanded", o ? "true" : "false");
+            if (o) {
+              var cur = dates.querySelector('[aria-pressed="true"]') || dates.firstElementChild;
+              if (cur) cur.focus({ preventScroll: true });
+              dates.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          }
+          function show(i) {
+            [].forEach.call(dates.children, function (b) { b.setAttribute("aria-pressed", +b.dataset.i === i ? "true" : "false"); });
+            if (i === 0) {
+              res.innerHTML = latestHTML;
+              meta.textContent = latestMeta;
+              back.hidden = true;
+            } else {
+              var dr = draws[i], p = parts(dr.fecha);
+              res.innerHTML = render(dr);
+              meta.textContent = "Sorteo " + dr.sorteo + " · " + DIAS_L[p.wd] + " " + p.dd + "/" + p.mm + "/" + p.y;
+              back.hidden = false;
+            }
+            setOpen(false);
+          }
+          btn.addEventListener("click", function () { setOpen(dates.hidden); });
+          dates.addEventListener("click", function (e) {
+            var b = e.target.closest(".x-gdate");
+            if (!b) return;
+            show(+b.dataset.i);
+            btn.focus({ preventScroll: true });
+            meta.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+          back.addEventListener("click", function () { show(0); btn.focus({ preventScroll: true }); });
+        });
+      })();
+    </script>
+    <script>
+      // Descargar imagen: draws each results card on a canvas (no libraries), and saves the cabezas sign as shown.
+      (function () {
+        var FOOT = "Agencia La Fortuna · WhatsApp 11 2863-1891";
+        var SLUG = { "x-g--poceada": "quiniela-poceada", "x-g--lotoplus": "loto-plus", "x-g--quini6": "quini-6", "x-g--brinco": "brinco", "x-g--telekino": "telekino", "x-g--loto5": "loto-5-plus" };
+        var NAME = { "x-g--poceada": "Quiniela Poceada", "x-g--lotoplus": "Loto Plus", "x-g--quini6": "Quini 6", "x-g--brinco": "Brinco", "x-g--telekino": "Telekino", "x-g--loto5": "Loto 5 Plus" };
+        var LABEL = '<span aria-hidden="true">⬇</span> Descargar imagen';
+
+        function hexRGB(h) {
+          var m = /^#?([0-9a-f]{6})$/i.exec(String(h).trim());
+          if (!m) return null;
+          var n = parseInt(m[1], 16);
+          return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        }
+        function mix(a, b, p) { // p of a, rest of b
+          var x = hexRGB(a), y = hexRGB(b);
+          if (!x || !y) return a;
+          return "rgb(" + [0, 1, 2].map(function (i) { return Math.round(x[i] * p + y[i] * (1 - p)); }).join(",") + ")";
+        }
+        function cssVar(el, n, d) { var v = getComputedStyle(el).getPropertyValue(n).trim(); return v || d; }
+        function vgrad(ctx, x, y, h, stops) {
+          var g = ctx.createLinearGradient(0, y, 0, y + h);
+          stops.forEach(function (s) { g.addColorStop(s[0], s[1]); });
+          return g;
+        }
+        function ready(img) {
+          if (img.complete && img.naturalWidth) return Promise.resolve();
+          if (img.decode) return img.decode().catch(function () {});
+          return new Promise(function (r) { img.onload = img.onerror = r; });
+        }
+
+        function drawBorders(ctx, el, r, ox, oy) {
+          var cs = getComputedStyle(el);
+          var t = parseFloat(cs.borderTopWidth) || 0, b = parseFloat(cs.borderBottomWidth) || 0;
+          var x = r.left - ox, y = r.top - oy;
+          if (t && cs.borderTopStyle !== "none") { ctx.fillStyle = cs.borderTopColor; ctx.fillRect(x, y, r.width, t); }
+          if (b && cs.borderBottomStyle !== "none") { ctx.fillStyle = cs.borderBottomColor; ctx.fillRect(x, y + r.height - b, r.width, b); }
+        }
+
+        function drawLogo(ctx, el, r, ox, oy, card) {
+          var x = r.left - ox, y = r.top - oy, w = r.width, h = r.height;
+          var tk = card.classList.contains("x-g--telekino"), l5 = card.classList.contains("x-g--loto5");
+          ctx.save();
+          ctx.shadowColor = "rgba(0,0,0,0.3)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
+          ctx.fillStyle = cssVar(card, "--g-logo", "transparent");
+          ctx.fillRect(x, y, w, h);
+          ctx.restore();
+          if (l5) {
+            var cols = ["#C8102E", "#111", "#3A9A3F", "#C8102E"];
+            cols.forEach(function (c, i) { ctx.fillStyle = c; ctx.fillRect(x + (w * i) / 4, y + h - 8, w / 4 + 0.5, 8); });
+            ctx.fillStyle = vgrad(ctx, x, y, h, [[0, "rgba(255,255,255,0.4)"], [0.55, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0.06)"]]);
+            ctx.fillRect(x, y, w, h);
+          } else {
+            ctx.fillStyle = vgrad(ctx, x, y, h, [[0, "rgba(255,255,255,0.4)"], [0.45, "rgba(255,255,255,0.08)"], [0.55, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0.1)"]]);
+            ctx.fillRect(x, y, w, h);
+            if (tk) {
+              ctx.fillStyle = "#F7941D"; ctx.fillRect(x, y + h - 12, w, 6);
+              ctx.fillStyle = "#43B02A"; ctx.fillRect(x, y + h - 6, w, 6);
+            } else {
+              ctx.fillStyle = cssVar(card, "--g-line", "rgba(0,0,0,0.12)");
+              ctx.fillRect(x, y + h - 6, w, 6);
+            }
+          }
+          ctx.fillStyle = "rgba(255,255,255,0.7)";
+          ctx.fillRect(x, y, w, 1);
+          // Gloss sheen, like the ::before at 115deg
+          var g = ctx.createLinearGradient(x, y, x + w * 0.42 + h * 0.9, y + h);
+          g.addColorStop(0.3, "rgba(255,255,255,0)"); g.addColorStop(0.44, "rgba(255,255,255,0.32)"); g.addColorStop(0.58, "rgba(255,255,255,0)");
+          if (!l5) { ctx.fillStyle = g; ctx.fillRect(x, y, w, h); }
+        }
+
+        function drawPot(ctx, el, r, ox, oy, card) {
+          var x = r.left - ox, y = r.top - oy, w = r.width, h = r.height;
+          var l5 = card.classList.contains("x-g--loto5");
+          ctx.save();
+          ctx.shadowColor = "rgba(0,0,0,0.22)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
+          ctx.fillStyle = l5 ? "#f4f4f4" : mix(cssVar(card, "--g-bg", "#888"), "#000000", 0.88);
+          ctx.fillRect(x, y, w, h);
+          ctx.restore();
+          ctx.fillStyle = l5
+            ? vgrad(ctx, x, y, h, [[0, "rgba(255,255,255,0.6)"], [0.55, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0.04)"]])
+            : vgrad(ctx, x, y, h, [[0, "rgba(255,255,255,0.18)"], [0.4, "rgba(255,255,255,0.04)"], [0.6, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0.1)"]]);
+          ctx.fillRect(x, y, w, h);
+          drawBorders(ctx, el, r, ox, oy);
+        }
+
+        function drawBall(ctx, el, r, ox, oy) {
+          var ball = cssVar(el, "--g-ball", "#888");
+          var w = r.width, x = r.left - ox, y = r.top - oy, rad = w / 2, cx = x + rad, cy = y + r.height / 2;
+          ctx.save();
+          ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.shadowColor = "rgba(0,0,0,0.38)"; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2.5;
+          ctx.fillStyle = ball; ctx.fill();
+          ctx.restore();
+          ctx.save();
+          ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.clip();
+          var g1 = ctx.createRadialGradient(x + w * 0.4, y + w * 0.35, 0, x + w * 0.4, y + w * 0.35, w * 0.885);
+          g1.addColorStop(0, mix(ball, "#ffffff", 0.8)); g1.addColorStop(0.45, ball); g1.addColorStop(1, mix(ball, "#000000", 0.62));
+          ctx.fillStyle = g1; ctx.fillRect(x, y, w, w);
+          var g2 = ctx.createRadialGradient(x + w * 0.32, y + w * 0.26, 0, x + w * 0.32, y + w * 0.26, w * 1.005);
+          g2.addColorStop(0, "rgba(255,255,255,0.95)"); g2.addColorStop(0.09, "rgba(255,255,255,0.55)"); g2.addColorStop(0.3, "rgba(255,255,255,0)");
+          ctx.fillStyle = g2; ctx.fillRect(x, y, w, w);
+          ctx.restore();
+        }
+
+        function drawPrice(ctx, el, r, ox, oy, W) {
+          // Full-width band: edge to edge of the card, like the page
+          var x = 0, y = r.top - oy, w = W, h = r.height;
+          ctx.save();
+          ctx.shadowColor = "rgba(0,0,0,0.4)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
+          ctx.fillStyle = cssVar(el, "--g-ball", "#888");
+          ctx.fillRect(x, y, w, h);
+          ctx.restore();
+          ctx.fillStyle = vgrad(ctx, x, y, h, [[0, "rgba(255,255,255,0.18)"], [0.5, "rgba(255,255,255,0)"], [1, "rgba(0,0,0,0.1)"]]);
+          ctx.fillRect(x, y, w, h);
+          ctx.fillStyle = "rgba(0,0,0,0.2)"; ctx.fillRect(x, y + h - 3, w, 3);
+        }
+
+        function drawDot(ctx, el, r, ox, oy) {
+          var b = getComputedStyle(el, "::before");
+          var d = parseFloat(b.width) || 7, cx = r.left - ox + d / 2, cy = r.top - oy + r.height / 2;
+          var ring = b.boxShadow && b.boxShadow !== "none" ? (b.boxShadow.match(/rgba?\([^)]+\)|#[0-9a-f]{3,8}/i) || [])[0] : null;
+          if (ring) { ctx.beginPath(); ctx.arc(cx, cy, d / 2 + 2, 0, Math.PI * 2); ctx.fillStyle = ring; ctx.fill(); }
+          ctx.beginPath(); ctx.arc(cx, cy, d / 2, 0, Math.PI * 2); ctx.fillStyle = b.backgroundColor || "#30d158"; ctx.fill();
+        }
+
+        function textY(ctx, t, top, h) {
+          var m = ctx.measureText(t);
+          if (m.fontBoundingBoxAscent != null) {
+            ctx.textBaseline = "alphabetic";
+            return top + (h - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+          }
+          ctx.textBaseline = "middle";
+          return top + h / 2;
+        }
+
+        function drawText(ctx, root, ox, oy) {
+          var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          var range = document.createRange(), n;
+          while ((n = tw.nextNode())) {
+            var s = n.nodeValue;
+            if (!/\S/.test(s)) continue;
+            var el = n.parentElement, cs = getComputedStyle(el);
+            if (cs.visibility === "hidden") continue;
+            var lines = [], re = /\S+/g, m;
+            while ((m = re.exec(s))) {
+              range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+              var rs = range.getClientRects();
+              if (!rs.length || !rs[0].width) continue;
+              var r = rs[0], L = lines[lines.length - 1];
+              if (L && Math.abs(L.top - r.top) < 2) L.end = m.index + m[0].length;
+              else lines.push({ start: m.index, end: m.index + m[0].length, left: r.left, top: r.top, h: r.height });
+            }
+            if (!lines.length) continue;
+            ctx.font = [cs.fontStyle, cs.fontWeight, cs.fontSize, cs.fontFamily].join(" ");
+            if ("letterSpacing" in ctx) ctx.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
+            var ballEl = el.closest(".x-balls > li"), fig = el.closest(".x-pozo__fig");
+            var emboss = fig ? cssVar(fig, "--g-emboss", "") : "";
+            lines.forEach(function (L) {
+              var t = s.slice(L.start, L.end).replace(/\s+/g, " ");
+              if (cs.textTransform === "uppercase") t = t.toUpperCase();
+              var x = L.left - ox, y = textY(ctx, t, L.top - oy, L.h);
+              ctx.textAlign = "left";
+              if (ballEl) {
+                var br = ballEl.getBoundingClientRect();
+                ctx.textAlign = "center";
+                x = br.left - ox + br.width / 2;
+              }
+              if (emboss) {
+                ctx.save();
+                ctx.shadowColor = "rgba(0,0,0,0.3)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 6;
+                ctx.fillStyle = emboss; ctx.fillText(t, x, y + 3);
+                ctx.restore();
+                ctx.fillStyle = emboss; ctx.fillText(t, x, y + 2); ctx.fillText(t, x, y + 1);
+              }
+              ctx.fillStyle = cs.color;
+              ctx.fillText(t, x, y);
+            });
+          }
+        }
+
+        function renderCard(card) {
+          var w = card.getBoundingClientRect().width;
+          var wrap = document.createElement("div");
+          wrap.className = "cards x-capwrap";
+          wrap.setAttribute("aria-hidden", "true");
+          wrap.style.width = w + "px";
+          var clone = card.cloneNode(true);
+          clone.classList.add("x-cap");
+          clone.removeAttribute("id");
+          [].forEach.call(clone.querySelectorAll("[id]"), function (e) { e.removeAttribute("id"); });
+          wrap.appendChild(clone);
+          document.body.appendChild(wrap);
+          var logo = card.querySelector(".x-g__logo img");
+          var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+          return Promise.all([fonts, logo ? ready(logo) : null]).then(function () {
+            return new Promise(function (res) { requestAnimationFrame(function () { requestAnimationFrame(res); }); });
+          }).then(function () {
+            var cr = clone.getBoundingClientRect(), ox = cr.left, oy = cr.top;
+            var cs = getComputedStyle(clone);
+            var pb = parseFloat(cs.paddingBottom) || 22;
+            var W = cr.width, S = 2, ctx0 = document.createElement("canvas").getContext("2d");
+            var family = cs.fontFamily;
+            var size = 13, oneLine = true;
+            ctx0.font = "500 " + size + "px " + family;
+            if (ctx0.measureText(FOOT).width > W - 32) { size = 12; ctx0.font = "500 12px " + family; oneLine = ctx0.measureText(FOOT).width <= W - 32; }
+            var footTop = cr.height - pb - (parseFloat(cs.borderBottomWidth) || 0);
+            var FH = oneLine ? 46 : 62, H = Math.ceil(footTop + FH);
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.round(W * S); canvas.height = Math.round(H * S);
+            var ctx = canvas.getContext("2d");
+            ctx.scale(S, S);
+
+            // Card surface
+            var bg = cssVar(clone, "--g-bg", "#fff");
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = vgrad(ctx, 0, 0, H, [[0, "rgba(255,255,255,0.2)"], [0.28, "rgba(255,255,255,0.06)"], [0.55, "rgba(255,255,255,0)"], [1, "rgba(0,0,0,0.08)"]]);
+            ctx.fillRect(0, 0, W, H);
+
+            // Shapes, in page order
+            [].forEach.call(clone.querySelectorAll("*"), function (el) {
+              var rs = el.getClientRects();
+              if (!rs.length) return;
+              var r = el.getBoundingClientRect();
+              if (el.classList.contains("x-g__logo")) return drawLogo(ctx, el, r, ox, oy, clone);
+              if (el.classList.contains("x-pot")) return drawPot(ctx, el, r, ox, oy, clone);
+              if (el.matches(".x-balls > li")) return drawBall(ctx, el, r, ox, oy);
+              if (el.classList.contains("x-price")) return drawPrice(ctx, el, r, ox, oy, W);
+              if (el.classList.contains("dot")) drawDot(ctx, el, r, ox, oy);
+              if (el.tagName === "IMG") return;
+              drawBorders(ctx, el, r, ox, oy);
+            });
+            // Logo image
+            var ci = clone.querySelector(".x-g__logo img");
+            if (logo && ci && logo.naturalWidth) {
+              var ir = ci.getBoundingClientRect();
+              ctx.save();
+              ctx.shadowColor = "rgba(0,0,0,0.3)"; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2;
+              ctx.drawImage(logo, ir.left - ox, ir.top - oy, ir.width, ir.height);
+              ctx.restore();
+            }
+            drawText(ctx, clone, ox, oy);
+
+            // Footer line
+            if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+            ctx.fillStyle = cssVar(clone, "--g-rule", "rgba(0,0,0,0.15)");
+            ctx.fillRect(16, footTop + 12, W - 32, 1);
+            ctx.fillStyle = cssVar(clone, "--g-sub", "#555");
+            ctx.font = "500 " + size + "px " + family;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            if (oneLine) ctx.fillText(FOOT, W / 2, footTop + 30);
+            else {
+              ctx.fillText("Agencia La Fortuna", W / 2, footTop + 29);
+              ctx.fillText("WhatsApp 11 2863-1891", W / 2, footTop + 47);
+            }
+            // Card edges
+            ctx.fillStyle = cs.borderTopColor; ctx.fillRect(0, 0, W, parseFloat(cs.borderTopWidth) || 0);
+            var bb = parseFloat(cs.borderBottomWidth) || 0;
+            ctx.fillStyle = cs.borderBottomColor; ctx.fillRect(0, H - bb, W, bb);
+            var bl = parseFloat(cs.borderLeftWidth) || 0;
+            if (bl) { ctx.fillStyle = cs.borderLeftColor; ctx.fillRect(0, 0, bl, H); ctx.fillRect(W - bl, 0, bl, H); }
+
+            return new Promise(function (res, rej) {
+              try { canvas.toBlob(function (b) { b ? res(b) : rej(new Error("toBlob")); }, "image/png"); } catch (e) { rej(e); }
+            });
+          }).finally(function () { wrap.remove(); });
+        }
+
+        // Saving: share sheet on phones, a download link elsewhere, a long-press modal where downloads are blocked
+        var dlg, dlgImg, dlgA, dlgShare, dlgUrl, dlgFile;
+        function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+        function modal(blob, name, file) {
+          if (!dlg) {
+            dlg = document.createElement("dialog");
+            dlg.className = "x-modal";
+            dlg.setAttribute("aria-labelledby", "x-dl-title");
+            dlg.innerHTML = '<div class="x-modal__in"><div class="x-modal__top"><h3 class="x-modal__title" id="x-dl-title">Guardar imagen</h3>' +
+              '<button type="button" class="x-modal__close" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+              '<p class="x-dl-msg">Mantené apretada la imagen para guardarla</p><img class="x-dl-img" alt="" />' +
+              '<div class="x-dl-acts"><a class="x-dlbtn"><span aria-hidden="true">⬇</span> Descargar</a><button type="button" class="x-dlbtn" hidden>Compartir</button></div></div>';
+            document.body.appendChild(dlg);
+            dlgImg = dlg.querySelector(".x-dl-img");
+            dlgA = dlg.querySelector("a.x-dlbtn");
+            dlgShare = dlg.querySelector("button.x-dlbtn");
+            dlg.querySelector(".x-modal__close").addEventListener("click", closeDlg);
+            dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDlg(); });
+            dlgShare.addEventListener("click", function () {
+              if (dlgFile) navigator.share({ files: [dlgFile] }).catch(function () {});
+            });
+          }
+          if (dlgUrl) URL.revokeObjectURL(dlgUrl);
+          dlgUrl = URL.createObjectURL(blob);
+          dlgA.href = dlgUrl;
+          dlgA.download = name;
+          dlgFile = file;
+          dlgShare.hidden = !(file && navigator.canShare && navigator.canShare({ files: [file] }));
+          dlgImg.alt = name;
+          var fr = new FileReader();
+          fr.onload = function () { dlgImg.src = fr.result; };
+          fr.readAsDataURL(blob);
+          if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+        }
+        function blocked() {
+          try { return window.self !== window.top; } catch (e) { return true; }
+        }
+        function save(blob, name) {
+          var file = null;
+          try { file = new File([blob], name, { type: blob.type }); } catch (e) {}
+          var phone = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+          var canShare = file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] });
+          if (phone && canShare) {
+            return navigator.share({ files: [file] }).catch(function (e) {
+              if (e && e.name === "AbortError") return;
+              modal(blob, name, file);
+            });
+          }
+          if (blocked()) return modal(blob, name, file);
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = name; a.style.display = "none";
+          document.body.appendChild(a);
+          try { a.click(); } catch (e) { modal(blob, name, file); }
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+        }
+        function busy(btn, on) {
+          btn.disabled = on;
+          if (on) btn.setAttribute("aria-busy", "true"); else btn.removeAttribute("aria-busy");
+        }
+        function pad(n) { return (n < 10 ? "0" : "") + +n; }
+
+        // Game cards
+        Object.keys(SLUG).forEach(function (cls) {
+          var card = document.querySelector(".cards > ." + cls);
+          if (!card) return;
+          var row = card.querySelector(".x-gh__row");
+          if (!row) {
+            row = document.createElement("p");
+            row.className = "x-gh__row";
+            var gh = document.createElement("div");
+            gh.className = "x-gh";
+            gh.appendChild(row);
+            card.insertBefore(gh, card.querySelector(".x-pot"));
+          }
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "x-dlbtn";
+          btn.innerHTML = LABEL;
+          btn.setAttribute("aria-label", "Descargar imagen de " + NAME[cls]);
+          var back = row.querySelector(".x-gback");
+          row.insertBefore(btn, back || null);
+          btn.addEventListener("click", function () {
+            if (btn.disabled) return;
+            var meta = (card.querySelector(".x-meta") || {}).textContent || "";
+            var num = (/Sorteo\s+(\d+)/.exec(meta) || [])[1];
+            var d = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(meta);
+            var name = [SLUG[cls], num, d ? pad(d[1]) + "-" + pad(d[2]) + "-" + d[3] : ""].filter(Boolean).join("-") + ".png";
+            busy(btn, true);
+            renderCard(card).then(function (blob) { return save(blob, name); })
+              .catch(function () { alert("No se pudo generar la imagen."); })
+              .then(function () { busy(btn, false); });
+          });
+        });
+
+        // Cabezas sign
+        var qdl = document.getElementById("q-dl");
+        var sign = document.getElementById("q-sign");
+        function dataBlob(src) {
+          var m = /^data:([^;,]+)?(;base64)?,(.*)$/.exec(src);
+          var raw = m[2] ? atob(m[3]) : decodeURIComponent(m[3]);
+          var u = new Uint8Array(raw.length);
+          for (var i = 0; i < raw.length; i++) u[i] = raw.charCodeAt(i);
+          return new Blob([u], { type: m[1] || "image/jpeg" });
+        }
+        function canvasBlob(img) {
+          var c = document.createElement("canvas");
+          c.width = img.naturalWidth; c.height = img.naturalHeight;
+          c.getContext("2d").drawImage(img, 0, 0);
+          return new Promise(function (res, rej) { c.toBlob(function (b) { b ? res(b) : rej(); }, "image/jpeg", 0.95); });
+        }
+        var gif = document.getElementById("q-gif");
+        var GIF_LABEL = '<span aria-hidden="true">⬇</span> Descargar GIF';
+        var gifMode = false;
+        function setGifMode(on) {
+          on = !!(on && gif);
+          if (on === gifMode) return;
+          gifMode = on;
+          if (qdl) qdl.innerHTML = on ? GIF_LABEL : LABEL;
+        }
+        window.xSignBlinkChange = setGifMode;
+        setGifMode(window.xSignBlink);
+        if (qdl && sign) qdl.addEventListener("click", function () {
+          if (qdl.disabled) return;
+          if (gifMode) {
+            var gname = "cabezas_" + String(FECHA).replace(/\//g, "-") + ".gif";
+            var gsrc = gif.getAttribute("src");
+            busy(qdl, true);
+            Promise.resolve().then(function () {
+              if (/^data:/.test(gsrc)) return dataBlob(gsrc);
+              return fetch(gif.src).then(function (r) { if (!r.ok) throw 0; return r.blob(); });
+            }).then(function (blob) {
+              if (blob.type !== "image/gif") blob = new Blob([blob], { type: "image/gif" });
+              return save(blob, gname);
+            })
+              .catch(function () { alert("No se pudo descargar la imagen."); })
+              .then(function () { busy(qdl, false); });
+            return;
+          }
+          var img = [].filter.call(sign.querySelectorAll("img"), function (im) { return !im.hidden; })[0];
+          if (!img) return;
+          var f = img.dataset.fecha, name;
+          if (f) { var p = f.split("-"); name = "cabezas-" + p[2] + "-" + p[1] + "-" + p[0] + ".jpg"; }
+          else {
+            var u = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec((document.querySelector(".x-updated") || {}).textContent || "");
+            name = "cabezas-" + (u ? pad(u[1]) + "-" + pad(u[2]) + "-" + u[3] : "hoy") + ".jpg";
+          }
+          busy(qdl, true);
+          ready(img).then(function () {
+            var src = img.currentSrc || img.src;
+            if (/^data:/.test(src)) return dataBlob(src);
+            if (window.fetch) return fetch(src).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).catch(function () { return canvasBlob(img); });
+            return canvasBlob(img);
+          }).then(function (blob) { return save(blob, name); })
+            .catch(function () { alert("No se pudo descargar la imagen."); })
+            .then(function () { busy(qdl, false); });
+        });
+      })();
+    </script>
+    <script>
+      // La Grande de Navidad: countdown to 26/12/2026 21:00 Buenos Aires (UTC-3) and the poster dialog.
+      (function () {
+        var sec = document.getElementById("navidad");
+        if (!sec) return;
+        var DRAW = Date.UTC(2026, 11, 27, 0, 0, 0); // 26/12/2026 21:00 in Buenos Aires
+        var cd = document.getElementById("lg-cd");
+        var grid = document.getElementById("lg-cd-grid");
+        var head = document.getElementById("lg-cd-head");
+        var today = document.getElementById("lg-today");
+        var d = document.getElementById("lg-d"), h = document.getElementById("lg-h"), m = document.getElementById("lg-m");
+        var timer;
+        function tick() {
+          var now = Date.now();
+          var left = DRAW - now;
+          if (left <= 0) {
+            sec.hidden = true;
+            sec.removeAttribute("data-nav");
+            clearInterval(timer);
+            return;
+          }
+          cd.hidden = false;
+          var dayBA = new Date(now - 3 * 3600 * 1000).toISOString().slice(0, 10);
+          var isToday = dayBA === "2026-12-26";
+          grid.hidden = isToday;
+          head.hidden = isToday;
+          today.hidden = !isToday;
+          var mins = Math.ceil(left / 60000);
+          d.textContent = Math.floor(mins / 1440);
+          h.textContent = Math.floor((mins % 1440) / 60);
+          m.textContent = mins % 60;
+        }
+        tick();
+        timer = setInterval(tick, 20000);
+
+        var modal = document.getElementById("lg-modal");
+        function close() { if (modal.close) modal.close(); else modal.removeAttribute("open"); }
+        document.getElementById("lg-thumb").addEventListener("click", function () {
+          if (modal.showModal) modal.showModal(); else modal.setAttribute("open", "");
+        });
+        document.getElementById("lg-modal-close").addEventListener("click", close);
+        modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+      })();
+    </script>
+    <script>
+      // Quini 6 Extraordinario de Navidad: countdown to 20/12/2026 21:15 Buenos Aires (UTC-3); hides after the draw.
+      (function () {
+        var sec = document.getElementById("quini-navidad");
+        if (!sec) return;
+        var DRAW = Date.UTC(2026, 11, 21, 0, 15, 0); // 20/12/2026 21:15 in Buenos Aires
+        var cd = document.getElementById("q6-cd");
+        var grid = document.getElementById("q6-cd-grid");
+        var head = document.getElementById("q6-cd-head");
+        var today = document.getElementById("q6-today");
+        var d = document.getElementById("q6-d"), h = document.getElementById("q6-h"), m = document.getElementById("q6-m");
+        var timer;
+        function tick() {
+          var now = Date.now();
+          var left = DRAW - now;
+          if (left <= 0) {
+            sec.hidden = true;
+            sec.removeAttribute("data-nav");
+            clearInterval(timer);
+            return;
+          }
+          cd.hidden = false;
+          var dayBA = new Date(now - 3 * 3600 * 1000).toISOString().slice(0, 10);
+          var isToday = dayBA === "2026-12-20";
+          grid.hidden = isToday;
+          head.hidden = isToday;
+          today.hidden = !isToday;
+          var mins = Math.ceil(left / 60000);
+          d.textContent = Math.floor(mins / 1440);
+          h.textContent = Math.floor((mins % 1440) / 60);
+          m.textContent = mins % 60;
+        }
+        tick();
+        timer = setInterval(tick, 20000);
+      })();
+    </script>
+    <script>
+      // Domingos cerrado: day of week in Buenos Aires time, not the device's.
+      (function () {
+        var CLOSED_TXT = "Domingos cerrado · escribinos el lunes";
+        var links = Array.prototype.slice.call(document.querySelectorAll('a[href*="wa.me/"]'));
+        var saved = links.map(function (a) {
+          return { href: a.getAttribute("href"), html: a.innerHTML, label: a.getAttribute("aria-label") };
+        });
+        var notice = document.getElementById("x-sunday");
+        function isSundayBA() {
+          try {
+            return new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", weekday: "short" }).format(new Date()) === "Sun";
+          } catch (e) {
+            var d = new Date(Date.now() - 3 * 3600 * 1000); // Argentina is UTC-3 year-round
+            return d.getUTCDay() === 0;
+          }
+        }
+        // Live open/closed pill: Mon–Sat 8:00–20:50, Buenos Aires time.
+        var FERIADOS = { "2026-12-08": 1 };
+        var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+        var openBox = document.getElementById("x-open");
+        var openChip = document.getElementById("x-open-chip");
+        var openNext = document.getElementById("x-open-next");
+        function nowBA() {
+          var d;
+          try {
+            var p = {};
+            new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+              .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+            d = new Date(Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute));
+            if (isNaN(d)) throw 0;
+          } catch (e) {
+            d = new Date(Date.now() - 3 * 3600 * 1000); // Argentina is UTC-3 year-round
+          }
+          return d; // read with getUTC* methods
+        }
+        function key(d) { return d.toISOString().slice(0, 10); }
+        function openDay(d) { return d.getUTCDay() !== 0 && !FERIADOS[key(d)]; }
+        function status() {
+          if (!openBox) return;
+          var d = nowBA();
+          var mins = d.getUTCHours() * 60 + d.getUTCMinutes();
+          var open = openDay(d) && mins >= 480 && mins < 1250;
+          openBox.hidden = false;
+          openBox.classList.toggle("is-open", open);
+          openBox.classList.toggle("is-closed", !open);
+          openChip.textContent = open ? "Abierto" : "Cerrado";
+          if (open) { openNext.textContent = ""; return; }
+          var when;
+          if (openDay(d) && mins < 480) when = "hoy";
+          else {
+            for (var i = 1; i < 8; i++) {
+              var n = new Date(d.getTime() + i * 86400000);
+              if (!openDay(n)) continue;
+              when = n.getUTCDay() === 1 ? "lunes" : i === 1 ? "mañana" : DIAS[n.getUTCDay()];
+              break;
+            }
+          }
+          openNext.textContent = "· Abrimos " + when + " a las 8:00";
+        }
+        var state = null;
+        function apply() {
+          status();
+          var closed = isSundayBA();
+          if (closed === state) return;
+          state = closed;
+          if (notice) notice.hidden = !closed;
+          links.forEach(function (a, i) {
+            var s = saved[i];
+            if (closed) {
+              a.removeAttribute("href");
+              a.removeAttribute("target");
+              a.classList.add("x-closed");
+              a.setAttribute("aria-disabled", "true");
+              a.setAttribute("role", "link");
+              a.setAttribute("title", CLOSED_TXT);
+              if (a.classList.contains("x-fab")) a.setAttribute("aria-label", CLOSED_TXT);
+              else if (a.hasAttribute("data-keep-icon")) {
+                var ico = a.querySelector("svg");
+                a.textContent = CLOSED_TXT;
+                if (ico) a.insertBefore(ico, a.firstChild);
+              } else a.textContent = CLOSED_TXT;
+            } else {
+              a.setAttribute("href", s.href);
+              a.setAttribute("target", "_blank");
+              a.classList.remove("x-closed");
+              a.removeAttribute("aria-disabled");
+              a.removeAttribute("role");
+              a.removeAttribute("title");
+              if (s.label !== null) a.setAttribute("aria-label", s.label);
+              a.innerHTML = s.html;
+            }
+          });
+        }
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest && e.target.closest("a.x-closed");
+          if (a) e.preventDefault();
+        });
+        apply();
+        setInterval(apply, 60000);
+      })();
+    </script>
+
+    <script src="hark.js"></script>
+  </body>
+</html>

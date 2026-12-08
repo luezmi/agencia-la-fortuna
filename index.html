@@ -683,6 +683,23 @@
         .x-mer:nth-of-type(3) { transform: scaleX(0.3); }
         .x-mer:nth-of-type(4) { transform: scaleX(-0.7); }
       }
+
+      /* Gatito girando el bolillero y plata que cae (Lucas 07/12) */
+      .x-mspin { transform-box: fill-box; transform-origin: center; animation: x-mspin 2.2s linear infinite; }
+      .x-ball--b .x-mspin { animation-duration: 3s; animation-direction: reverse; }
+      @keyframes x-mspin { to { transform: rotate(360deg); } }
+      .x-cathead { transform-box: view-box; transform-origin: 220px 112px; animation: x-catbob 1.5s ease-in-out infinite; }
+      @keyframes x-catbob { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(1px); } }
+      .x-tail { transform-box: view-box; transform-origin: 236px 140px; animation: x-tail 1.8s ease-in-out infinite; }
+      @keyframes x-tail { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+      .x-cateyes { transform-box: view-box; transform-origin: 220px 97px; animation: x-blinkcat 4s infinite; }
+      @keyframes x-blinkcat { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+      .x-crank.x-js { animation: none; }
+      .x-drop { transition: opacity .4s; }
+      .x-pile g { transition: opacity .8s; }
+      @media (max-width: 599px) { .x-bolillero { left: 52%; } }
+      @media (min-width: 600px) { .x-bolillero { left: 54%; } }
+      @media (prefers-reduced-motion: reduce) { .x-mspin, .x-cathead, .x-tail, .x-cateyes { animation: none; } }
       /* Resultados anteriores: celeste 3D button, date chips and the cabezas grid */
       .x-histbtn, .x-date {
         display: inline-flex;
@@ -1058,7 +1075,7 @@
       <header class="nav glass" data-auto></header>
       <main class="main">
         <section class="hero x-hero-compact">
-          <div class="x-scene" role="img" aria-label="Escena navideña: bolillero dorado girando con bolillas de colores, guirnalda de luces, nieve y un trébol de la suerte">
+          <div class="x-scene" role="img" aria-label="Escena navideña: un gatito con gorro de Papá Noel gira un bolillero dorado lleno de billetes y monedas que caen y se juntan en el piso, guirnalda de luces, nieve y un trébol de la suerte">
             <div class="x-snow" aria-hidden="true">
               <span class="x-flake" style="--x:4%;--s:4px;--d:9s;--t:-1s;--dx:10px;--sy:60px"></span>
               <span class="x-flake" style="--x:10%;--s:3px;--d:11s;--t:-6s;--dx:-8px;--sy:140px"></span>
@@ -1120,13 +1137,13 @@
                 <line x1="162" y1="82" x2="154" y2="172" />
               </g>
               <circle cx="100" cy="82" r="62" fill="url(#x-f-cage)" />
-              <g class="x-ball" style="--d:3.6s;--t:0s;--rx:-28px;--ry:30px"><circle cx="100" cy="82" r="8" fill="#E53935" /><circle cx="100" cy="82" r="8" fill="url(#x-f-shade)" /></g>
-              <g class="x-ball x-ball--b" style="--d:4.2s;--t:-1s;--rx:30px;--ry:28px"><circle cx="100" cy="82" r="8" fill="#7CCBF0" /><circle cx="100" cy="82" r="8" fill="url(#x-f-shade)" /></g>
-              <g class="x-ball x-ball--c" style="--d:3.2s;--t:-2s;--rx:0px;--ry:40px"><circle cx="100" cy="82" r="8" fill="#FFD54F" /><circle cx="100" cy="82" r="8" fill="url(#x-f-shade)" /></g>
-              <g class="x-ball" style="--d:4.4s;--t:-2.6s;--rx:36px;--ry:12px"><circle cx="100" cy="82" r="8" fill="#43A047" /><circle cx="100" cy="82" r="8" fill="url(#x-f-shade)" /></g>
-              <g class="x-ball x-ball--b" style="--d:3.8s;--t:-3s;--rx:-10px;--ry:44px"><circle cx="100" cy="82" r="8" fill="#F5F5F5" /><circle cx="100" cy="82" r="8" fill="url(#x-f-shade)" /></g>
-              <g class="x-ball x-ball--c" style="--d:4s;--t:-0.6s;--rx:-30px;--ry:22px"><circle cx="100" cy="82" r="8" fill="#E53935" /><circle cx="100" cy="82" r="8" fill="url(#x-f-shade)" /></g>
-              <g class="x-ball" style="--d:3.4s;--t:-1.7s;--rx:12px;--ry:42px"><circle cx="100" cy="82" r="8" fill="#7CCBF0" /><circle cx="100" cy="82" r="8" fill="url(#x-f-shade)" /></g>
+              <g class="x-ball" style="--d:3.6s;--t:0s;--rx:-28px;--ry:30px"><g class="x-mspin"><rect x="92" y="77.5" width="16" height="9" rx="1.5" fill="#2E9D4F" stroke="#1B6B33" stroke-width=".8"/><rect x="94.5" y="79.5" width="11" height="5" rx="1" fill="none" stroke="#9BE3AE" stroke-width=".6"/><text x="100" y="84.6" text-anchor="middle" font-family="Geist, sans-serif" font-size="6" font-weight="700" fill="#E8FFE9">$</text></g></g>
+              <g class="x-ball x-ball--b" style="--d:4.2s;--t:-1s;--rx:30px;--ry:28px"><g class="x-mspin"><circle cx="100" cy="82" r="5.6" fill="url(#x-f-goldball)" stroke="#8A5F00" stroke-width=".7"/><text x="100" y="84.4" text-anchor="middle" font-family="Geist, sans-serif" font-size="6.5" font-weight="700" fill="#6B4700">$</text></g></g>
+              <g class="x-ball x-ball--c" style="--d:3.2s;--t:-2s;--rx:0px;--ry:40px"><g class="x-mspin"><rect x="92" y="77.5" width="16" height="9" rx="1.5" fill="#2E9D4F" stroke="#1B6B33" stroke-width=".8"/><rect x="94.5" y="79.5" width="11" height="5" rx="1" fill="none" stroke="#9BE3AE" stroke-width=".6"/><text x="100" y="84.6" text-anchor="middle" font-family="Geist, sans-serif" font-size="6" font-weight="700" fill="#E8FFE9">$</text></g></g>
+              <g class="x-ball" style="--d:4.4s;--t:-2.6s;--rx:36px;--ry:12px"><g class="x-mspin"><circle cx="100" cy="82" r="5.6" fill="url(#x-f-goldball)" stroke="#8A5F00" stroke-width=".7"/><text x="100" y="84.4" text-anchor="middle" font-family="Geist, sans-serif" font-size="6.5" font-weight="700" fill="#6B4700">$</text></g></g>
+              <g class="x-ball x-ball--b" style="--d:3.8s;--t:-3s;--rx:-10px;--ry:44px"><g class="x-mspin"><rect x="92" y="77.5" width="16" height="9" rx="1.5" fill="#2E9D4F" stroke="#1B6B33" stroke-width=".8"/><rect x="94.5" y="79.5" width="11" height="5" rx="1" fill="none" stroke="#9BE3AE" stroke-width=".6"/><text x="100" y="84.6" text-anchor="middle" font-family="Geist, sans-serif" font-size="6" font-weight="700" fill="#E8FFE9">$</text></g></g>
+              <g class="x-ball x-ball--c" style="--d:4s;--t:-0.6s;--rx:-30px;--ry:22px"><g class="x-mspin"><circle cx="100" cy="82" r="5.6" fill="url(#x-f-goldball)" stroke="#8A5F00" stroke-width=".7"/><text x="100" y="84.4" text-anchor="middle" font-family="Geist, sans-serif" font-size="6.5" font-weight="700" fill="#6B4700">$</text></g></g>
+              <g class="x-ball" style="--d:3.4s;--t:-1.7s;--rx:12px;--ry:42px"><g class="x-mspin"><rect x="92" y="77.5" width="16" height="9" rx="1.5" fill="#2E9D4F" stroke="#1B6B33" stroke-width=".8"/><rect x="94.5" y="79.5" width="11" height="5" rx="1" fill="none" stroke="#9BE3AE" stroke-width=".6"/><text x="100" y="84.6" text-anchor="middle" font-family="Geist, sans-serif" font-size="6" font-weight="700" fill="#E8FFE9">$</text></g></g>
               <g fill="none" stroke="#E8B730" stroke-width="1.6">
                 <ellipse class="x-mer" cx="100" cy="82" rx="62" ry="62" />
                 <ellipse class="x-mer" cx="100" cy="82" rx="62" ry="62" />
@@ -1145,11 +1162,32 @@
                 <line x1="162" y1="82" x2="184" y2="64" stroke="url(#x-f-gold)" stroke-width="4" stroke-linecap="round" />
                 <circle cx="184" cy="64" r="5" fill="#D32F2F" />
               </g>
-              <g class="x-seven">
-                <circle cx="100" cy="162" r="11" fill="url(#x-f-goldball)" stroke="#8A5F00" stroke-width="0.8" />
-                <circle cx="100" cy="162" r="6.5" fill="#FFF8DC" />
-                <text x="100" y="166" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" font-weight="600" fill="#5A3E00">7</text>
+              <g class="x-cat">
+                <rect x="190" y="150" width="54" height="36" rx="3" fill="#D32F2F" stroke="#8E1B1B" stroke-width="1"/>
+                <rect x="213" y="150" width="8" height="36" fill="#FFD54F"/><rect x="190" y="163" width="54" height="7" fill="#FFD54F"/>
+                <path d="M217 150 C207 140 205 146 213 150 M217 150 C227 140 229 146 221 150" fill="none" stroke="#FFD54F" stroke-width="3" stroke-linecap="round"/>
+                <path class="x-tail" d="M236 140 C254 136 252 112 242 108" fill="none" stroke="#F29A38" stroke-width="6" stroke-linecap="round"/>
+                <ellipse cx="220" cy="130" rx="16" ry="20" fill="#F7A440" stroke="#B9661A" stroke-width="1"/>
+                <ellipse cx="220" cy="135" rx="9" ry="12" fill="#FFE2BC"/>
+                <ellipse cx="210" cy="149" rx="6" ry="3.5" fill="#F7A440" stroke="#B9661A" stroke-width=".8"/><ellipse cx="230" cy="149" rx="6" ry="3.5" fill="#F7A440" stroke="#B9661A" stroke-width=".8"/>
+                <path d="M232 120 Q244 128 238 140" fill="none" stroke="#F7A440" stroke-width="7" stroke-linecap="round"/>
+                <g class="x-cathead">
+                  <path d="M206 92 L203 74 L216 86 Z" fill="#F7A440" stroke="#B9661A" stroke-width="1"/><path d="M234 92 L237 74 L224 86 Z" fill="#F7A440" stroke="#B9661A" stroke-width="1"/>
+                  <path d="M207 89 L205 79 L213 86 Z" fill="#FFB7C5"/>
+                  <circle cx="220" cy="98" r="16" fill="#F7A440" stroke="#B9661A" stroke-width="1"/>
+                  <path d="M213 84 Q216 90 214 94 M220 83 L220 90 M227 84 Q224 90 226 94" stroke="#C86F1C" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                  <ellipse cx="220" cy="105" rx="9" ry="6.5" fill="#FFE2BC"/>
+                  <g class="x-cateyes"><ellipse cx="213" cy="97" rx="2.6" ry="3.4" fill="#2B1A08"/><ellipse cx="227" cy="97" rx="2.6" ry="3.4" fill="#2B1A08"/><circle cx="213.9" cy="95.8" r=".9" fill="#fff"/><circle cx="227.9" cy="95.8" r=".9" fill="#fff"/></g>
+                  <path d="M218.3 102 L221.7 102 L220 104 Z" fill="#E86A86"/>
+                  <path d="M220 104 Q218 107 215.5 106 M220 104 Q222 107 224.5 106" stroke="#7A3B12" stroke-width=".9" fill="none" stroke-linecap="round"/>
+                  <g stroke="#7A3B12" stroke-width=".6" stroke-linecap="round"><line x1="210" y1="104" x2="199" y2="102"/><line x1="210" y1="106" x2="199" y2="107"/><line x1="230" y1="104" x2="241" y2="102"/><line x1="230" y1="106" x2="241" y2="107"/></g>
+                  <path d="M203 86 Q220 60 242 70 L236 86 Z" fill="#D32F2F"/><path d="M242 70 Q250 74 251 82" fill="none" stroke="#D32F2F" stroke-width="4" stroke-linecap="round"/><circle cx="251" cy="84" r="4" fill="#fff"/>
+                  <rect x="201" y="83" width="38" height="6" rx="3" fill="#fff"/>
+                </g>
+                <path class="x-catarm" d="M207 118 L190 120 L184 64" fill="none" stroke="#F7A440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle class="x-catpaw" cx="184" cy="64" r="5" fill="#FFE2BC" stroke="#B9661A" stroke-width=".8"/>
               </g>
+              <g class="x-pile"></g><g class="x-drops"></g>
             </svg>
             <svg class="x-clover" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
               <defs>
@@ -6356,7 +6394,46 @@
 </script>
 <!-- /juegos-menu -->
 
-<script>/* auto-actualizar: si hay una versión nueva publicada (quiniela, turf, pozos), recargar */
+<script id="x-cat-js">
+(function(){
+  var svg=document.querySelector(".x-bolillero"); if(!svg) return;
+  var NS="http://www.w3.org/2000/svg";
+  var crank=svg.querySelector(".x-crank"), arm=svg.querySelector(".x-catarm"), paw=svg.querySelector(".x-catpaw");
+  var pile=svg.querySelector(".x-pile"), drops=svg.querySelector(".x-drops");
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(crank) crank.classList.add("x-js");
+  var CX=162,CY=82,R=Math.hypot(22,18),A0=Math.atan2(-18,22),SH=[207,118],L1=40,L2=40,PER=6000;
+  function ik(tx,ty){var dx=tx-SH[0],dy=ty-SH[1],d=Math.min(Math.hypot(dx,dy),L1+L2-0.01),a=Math.atan2(dy,dx),b=Math.acos((L1*L1+d*d-L2*L2)/(2*L1*d));var e=a-b;return [SH[0]+L1*Math.cos(e),SH[1]+L1*Math.sin(e)];}
+  function mk(tag,attrs,parent){var el=document.createElementNS(NS,tag);for(var k in attrs)el.setAttribute(k,attrs[k]);(parent||svg).appendChild(el);return el;}
+  function money(parent,x,y,rot){var g=mk("g",{transform:"translate("+x+" "+y+") rotate("+rot+")"},parent);
+    if(Math.random()<.55){mk("rect",{x:-8,y:-4.5,width:16,height:9,rx:1.5,fill:"#2E9D4F",stroke:"#1B6B33","stroke-width":.8},g);mk("rect",{x:-5.5,y:-2.5,width:11,height:5,rx:1,fill:"none",stroke:"#9BE3AE","stroke-width":.6},g);var t=mk("text",{x:0,y:2.3,"text-anchor":"middle","font-size":6,"font-weight":700,fill:"#E8FFE9","font-family":"Geist, sans-serif"},g);t.textContent="$";}
+    else{mk("circle",{r:5.6,fill:"url(#x-f-goldball)",stroke:"#8A5F00","stroke-width":.7},g);var t2=mk("text",{x:0,y:2.4,"text-anchor":"middle","font-size":6.5,"font-weight":700,fill:"#6B4700","font-family":"Geist, sans-serif"},g);t2.textContent="$";}
+    return g;}
+  var count=0,MAX=35;
+  function slot(n){var per=[11,9,7,5,3],row=0,m=n;while(row<per.length-1&&m>=per[row]){m-=per[row];row++;}var w=per[row],col=m%w;var x=100+(col-(w-1)/2)*11+(Math.random()*4-2);return [x,167-row*5.5];}
+  function drop(){
+    if(document.hidden) return;
+    if(count>=MAX){Array.prototype.forEach.call(pile.children,function(c){c.style.opacity=0;});setTimeout(function(){pile.innerHTML="";count=0;},900);return;}
+    var tgt=slot(count++),sx=100+(Math.random()*16-8),sy=140,rot0=Math.random()*360,rot1=Math.random()*40-20;
+    var g=money(drops,sx,sy,rot0),t0=performance.now(),D=700+Math.random()*250;
+    (function step(now){var k=Math.min(1,(now-t0)/D),e=k*k,x=sx+(tgt[0]-sx)*k,y=sy+(tgt[1]-sy)*e,r=rot0+(rot1-rot0)*k;
+      g.setAttribute("transform","translate("+x.toFixed(1)+" "+y.toFixed(1)+") rotate("+r.toFixed(0)+")");
+      if(k<1) requestAnimationFrame(step); else {drops.removeChild(g); money(pile,tgt[0],tgt[1],rot1);}
+    })(t0);
+  }
+  function frame(now){
+    var ang=(now%PER)/PER*2*Math.PI, a=A0+ang, hx=CX+R*Math.cos(a), hy=CY+R*Math.sin(a);
+    if(crank) crank.setAttribute("transform","rotate("+(ang*180/Math.PI).toFixed(1)+" "+CX+" "+CY+")");
+    var el=ik(hx,hy); arm.setAttribute("d","M"+SH[0]+" "+SH[1]+" L"+el[0].toFixed(1)+" "+el[1].toFixed(1)+" L"+hx.toFixed(1)+" "+hy.toFixed(1));
+    paw.setAttribute("cx",hx.toFixed(1)); paw.setAttribute("cy",hy.toFixed(1));
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  if(crank) crank.style.animation="none";
+  requestAnimationFrame(frame);
+  if(!reduce){ for(var i=0;i<6;i++) (function(i){setTimeout(drop,i*150);})(i); setInterval(drop,1100); }
+  else { for(var j=0;j<14;j++){var t=slot(count++);money(pile,t[0],t[1],Math.random()*40-20);} }
+})();
+</script><script>/* auto-actualizar: si hay una versión nueva publicada (quiniela, turf, pozos), recargar */
 (function(){try{var y=sessionStorage.getItem("fr_y");if(y){sessionStorage.removeItem("fr_y");addEventListener("load",function(){scrollTo(0,+y);});}}catch(e){}
 function act(s){var m=s.match(/Actualizado:?\s*([^\n<]{6,40})/);return m?m[1].trim():"";}
 function h(s){var x=0;for(var i=0;i<s.length;i++){x=(x*31+s.charCodeAt(i))|0;}return x;}

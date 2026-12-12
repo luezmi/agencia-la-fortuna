@@ -1243,14 +1243,14 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           <div class="head">
             
             <h2>Las cabezas del día, en nuestro cartel.</h2>
-            <p class="head__sub x-updated">Actualizado: viernes 11/12/2026, 15:35</p>
+            <p class="head__sub x-updated">Actualizado: viernes 11/12/2026, 18:25</p>
           </div>
           <div>
             <p class="x-hint">Tocá un número para ver los 20 premios</p>
             <p class="x-past" id="q-past" hidden><span class="chip chip--solid" id="q-past-label"></span><button type="button" class="x-histback" id="q-today">Volver a hoy</button></p>
             <div class="x-signscroll">
               <div class="x-sign" id="q-sign">
-                <img src="cartel_cabezas_sitio.jpg?v=1797023435" width="1376" height="849" alt="Cartel de la agencia con las cabezas del día del viernes 11/12/2026: Ciudad, Provincia, Córdoba, Santa Fe, Entre Ríos, Uruguaya y Mendoza, en los sorteos Previa, Primera, Matutina, Vespertina y Nocturna" data-fecha="" />
+                <img src="cartel_cabezas_sitio.jpg?v=20261211-1825" width="1376" height="849" alt="Cartel de la agencia con las cabezas del día del viernes 11/12/2026: Ciudad, Provincia, Córdoba, Santa Fe, Entre Ríos, Uruguaya y Mendoza, en los sorteos Previa, Primera, Matutina, Vespertina y Nocturna" data-fecha="" />
                 <img src="cartel_2026-12-10.jpg?v=20261210-2145" width="1376" height="849" alt="Cartel de la agencia con las cabezas del viernes 11/12/2026" data-fecha="2026-12-10" loading="lazy" hidden />
                 <img src="cartel_2026-12-09.jpg?v=20261210-2128" width="1376" height="849" alt="Cartel de la agencia con las cabezas del miércoles 9/12/2026" data-fecha="2026-12-09" loading="lazy" hidden />
                 <img src="cartel_2026-12-07.jpg?v=1207-2240" width="1376" height="849" alt="Cartel de la agencia con las cabezas del lunes 7/12/2026" data-fecha="2026-12-07" loading="lazy" hidden />
@@ -1263,7 +1263,7 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
                 <img src="cartel_2026-11-28.jpg?v=1207-2240" width="1376" height="849" alt="Cartel de la agencia con las cabezas del sábado 28/11/2026" data-fecha="2026-11-28" loading="lazy" hidden />
               </div>
             </div>
-            <p class="x-wabtn-row"><button type="button" class="x-histbtn" id="h-toggle" aria-expanded="false" aria-controls="h-panel"><span aria-hidden="true">📅</span> Ver resultados de otro día</button><button type="button" class="x-dlbtn" id="q-dl"><span aria-hidden="true">⬇</span> Descargar imagen</button><span aria-hidden="true" style="position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important"><img id="q-gif" src="cabezas_animada.gif?v=20261211-1811" alt="" aria-hidden="true" width="1" height="1" style="width:1px!important;height:1px!important;max-width:1px!important;display:block!important" /></span></p>
+            <p class="x-wabtn-row"><button type="button" class="x-histbtn" id="h-toggle" aria-expanded="false" aria-controls="h-panel"><span aria-hidden="true">📅</span> Ver resultados de otro día</button><button type="button" class="x-dlbtn" id="q-dl"><span aria-hidden="true">⬇</span> Descargar imagen</button><span aria-hidden="true" style="position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important"><img id="q-gif" src="cabezas_animada.gif?v=20261211-1816" alt="" aria-hidden="true" width="1" height="1" style="width:1px!important;height:1px!important;max-width:1px!important;display:block!important" /></span></p>
             <div class="x-hist" id="h-panel" hidden>
               <div class="x-hist__top">
                 <p class="x-hist__title">Resultados anteriores · elegí la fecha</p>
@@ -1510,7 +1510,8 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
     <script type="application/json" id="x-historial-juegos-data" src="historial_juegos.json"></script>
     <script>
       // Resultados de la quiniela: reemplazá estos números cada día (20 premios por sorteo, en orden).
-      var RESULTADOS = {
+      var LETRAS_IMG = {"Previa": "EKPZ", "Primera": "UUBH", "Matutina": "EBVZ", "Vespertina": "AOBZ"};
+    var RESULTADOS = {
         "Ciudad": {
           "Previa": [
             "7768",
@@ -1580,25 +1581,25 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           ],
           "Vespertina": [
             "6856",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
+            "4437",
+            "2118",
+            "5949",
+            "3471",
+            "0712",
+            "4900",
+            "3055",
+            "7265",
+            "6542",
+            "2243",
+            "6711",
+            "1951",
+            "8431",
+            "8969",
+            "7278",
+            "4106",
+            "5479",
+            "9019",
+            "0525"
           ],
           "Nocturna": []
         },
@@ -1671,25 +1672,25 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           ],
           "Vespertina": [
             "0613",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
+            "8714",
+            "2215",
+            "6584",
+            "8667",
+            "6988",
+            "7631",
+            "9423",
+            "0434",
+            "4883",
+            "9805",
+            "1109",
+            "5904",
+            "1810",
+            "5070",
+            "1828",
+            "8435",
+            "1893",
+            "0792",
+            "9763"
           ],
           "Nocturna": []
         },
@@ -1762,25 +1763,25 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           ],
           "Vespertina": [
             "3697",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
+            "3238",
+            "2921",
+            "2095",
+            "5033",
+            "0414",
+            "5538",
+            "9510",
+            "5139",
+            "4034",
+            "8314",
+            "4592",
+            "2984",
+            "7228",
+            "6984",
+            "6465",
+            "0439",
+            "8682",
+            "3549",
+            "1638"
           ],
           "Nocturna": []
         },
@@ -1851,7 +1852,28 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
             "8062",
             "7847"
           ],
-          "Vespertina": [],
+          "Vespertina": [
+            "9981",
+            "7489",
+            "6447",
+            "1942",
+            "1789",
+            "1085",
+            "1487",
+            "8103",
+            "1131",
+            "6606",
+            "7377",
+            "7205",
+            "3740",
+            "2566",
+            "1064",
+            "8363",
+            "0128",
+            "1132",
+            "4394",
+            "4408"
+          ],
           "Nocturna": []
         },
         "Entre Ríos": {
@@ -1923,25 +1945,25 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           ],
           "Vespertina": [
             "5009",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
+            "5986",
+            "3209",
+            "9259",
+            "7489",
+            "4137",
+            "5979",
+            "8503",
+            "1673",
+            "9711",
+            "7817",
+            "3822",
+            "3002",
+            "9589",
+            "2735",
+            "1713",
+            "8522",
+            "2385",
+            "5994",
+            "2201"
           ],
           "Nocturna": []
         },
@@ -2014,25 +2036,25 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           ],
           "Vespertina": [
             "0799",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
+            "4987",
+            "2451",
+            "8102",
+            "1413",
+            "0455",
+            "9691",
+            "4876",
+            "3531",
+            "0833",
+            "8800",
+            "3148",
+            "0924",
+            "2494",
+            "4209",
+            "8871",
+            "3453",
+            "7332",
+            "7958",
+            "4781"
           ],
           "Nocturna": []
         },
@@ -2041,25 +2063,25 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           "Primera": [],
           "Matutina": [
             "8478",
-            "0545",
-            "3335",
-            "4581",
-            "0757",
-            "1784",
-            "6061",
-            "0745",
-            "7643",
+            "8545",
+            "8335",
+            "8581",
+            "8757",
+            "8784",
+            "8061",
+            "8745",
+            "8643",
             "8235",
-            "4343",
-            "7857",
-            "7518",
-            "6326",
-            "5417",
-            "3516",
-            "0378",
-            "1215",
-            "3999",
-            "1507"
+            "8343",
+            "8857",
+            "8518",
+            "8326",
+            "8417",
+            "8516",
+            "8378",
+            "8215",
+            "8999",
+            "8507"
           ],
           "Vespertina": [],
           "Nocturna": []

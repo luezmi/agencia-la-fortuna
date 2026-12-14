@@ -1045,7 +1045,7 @@
       .x-dl-img { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: contain; border-radius: var(--r-s); -webkit-touch-callout: default; }
       .x-dl-acts { display: flex; flex-wrap: wrap; gap: 10px; }
     </style>
-  <style id="x-prem-css">.x-prem{list-style:none;margin:6px 0 10px;padding:0;font-size:.92em}.x-prem li{padding:3px 0;border-bottom:1px dashed var(--g-rule,rgba(0,0,0,.12))}</style><style id="x-live-wide">@media (max-width:640px){.callout .x-live__vid{width:auto;margin-left:calc(-1 * var(--xl,0px));margin-right:calc(-1 * var(--xr,0px));border-radius:14px}}</style></head>
+  <style id="x-prem-css">.x-prem{list-style:none;margin:6px 0 10px;padding:0;font-size:.92em}.x-prem li{padding:3px 0;border-bottom:1px dashed var(--g-rule,rgba(0,0,0,.12))}</style><style id="x-live-wide">@media (max-width:640px){.callout .x-live__vid{width:auto;margin-left:calc(-1 * var(--xl,0px));margin-right:calc(-1 * var(--xr,0px));border-radius:14px}}</style><style id="x-modal-dark">:root[data-theme="dark"] .x-modal{background-color:#1d1d1f!important;color:#f5f5f7}:root[data-theme="dark"] .x-premios li.is-cabeza{background-color:#3a3a3d;color:#f5f5f7}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .x-modal{background-color:#1d1d1f!important;color:#f5f5f7}:root:not([data-theme="light"]) .x-premios li.is-cabeza{background-color:#3a3a3d;color:#f5f5f7}}</style></head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <symbol id="x-wa-ico" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.480-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43a9.4 9.4 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.6l6.02-1.58a11.3 11.3 0 0 0 5.42 1.38h.01c6.26 0 11.35-5.090 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/></symbol>
@@ -1243,27 +1243,27 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           <div class="head">
             
             <h2>Las cabezas del día, en nuestro cartel.</h2>
-            <p class="head__sub x-updated">Actualizado: Sábado 12/12/2026, 21:25</p>
+            <p class="head__sub x-updated">Actualizado: lunes 14/12/2026, 12:30</p>
           </div>
           <div>
             <p class="x-hint">Tocá un número para ver los 20 premios</p>
             <p class="x-past" id="q-past" hidden><span class="chip chip--solid" id="q-past-label"></span><button type="button" class="x-histback" id="q-today">Volver a hoy</button></p>
             <div class="x-signscroll">
               <div class="x-sign" id="q-sign">
-                <img src="cartel_cabezas_sitio.jpg?v=20261212-2125" width="1376" height="849" alt="Cartel de la agencia con las cabezas del día del sábado 12/12/2026: Ciudad, Provincia, Córdoba, Santa Fe, Entre Ríos, Uruguaya y Mendoza, en los sorteos Previa, Primera, Matutina, Vespertina y Nocturna" data-fecha="" />
-                <img src="cartel_2026-12-12.jpg?v=20261212-2125" width="1376" height="849" alt="Cartel de la agencia con las cabezas del sábado 12/12/2026" data-fecha="2026-12-12" loading="lazy" hidden />
-                <img src="cartel_2026-12-11.jpg?v=20261212-2125" width="1376" height="849" alt="Cartel de la agencia con las cabezas del viernes 11/12/2026" data-fecha="2026-12-11" loading="lazy" hidden />
-                <img src="cartel_2026-12-10.jpg?v=20261212-2125" width="1376" height="849" alt="Cartel de la agencia con las cabezas del jueves 10/12/2026" data-fecha="2026-12-10" loading="lazy" hidden />
-                <img src="cartel_2026-12-09.jpg?v=20261212-2125" width="1376" height="849" alt="Cartel de la agencia con las cabezas del miércoles 9/12/2026" data-fecha="2026-12-09" loading="lazy" hidden />
-                <img src="cartel_2026-12-07.jpg?v=20261212-2125" width="1376" height="849" alt="Cartel de la agencia con las cabezas del lunes 7/12/2026" data-fecha="2026-12-07" loading="lazy" hidden />
-                <img src="cartel_2026-12-05.jpg?v=20261212-2125" width="1376" height="849" alt="Cartel de la agencia con las cabezas del sábado 5/12/2026" data-fecha="2026-12-05" loading="lazy" hidden />
-                <img src="cartel_2026-12-04.jpg?v=20261212-2125" width="1376" height="849" alt="Cartel de la agencia con las cabezas del viernes 4/12/2026" data-fecha="2026-12-04" loading="lazy" hidden />
-                <img src="cartel_2026-12-03.jpg?v=20261212-2125" width="1376" height="849" alt="Cartel de la agencia con las cabezas del jueves 3/12/2026" data-fecha="2026-12-03" loading="lazy" hidden />
-                <img src="cartel_2026-12-02.jpg?v=20261212-2125" width="1376" height="849" alt="Cartel de la agencia con las cabezas del miércoles 2/12/2026" data-fecha="2026-12-02" loading="lazy" hidden />
-                <img src="cartel_2026-12-01.jpg?v=20261212-2125" width="1376" height="849" alt="Cartel de la agencia con las cabezas del martes 1/12/2026" data-fecha="2026-12-01" loading="lazy" hidden />
+                <img src="cartel_cabezas_sitio.jpg?v=20261214a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del día del lunes 14/12/2026: Ciudad, Provincia, Córdoba, Santa Fe, Entre Ríos, Uruguaya y Mendoza, en los sorteos Previa, Primera, Matutina, Vespertina y Nocturna" data-fecha="" />
+                <img src="cartel_2026-12-12.jpg?v=20261214a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del sábado 12/12/2026" data-fecha="2026-12-12" loading="lazy" hidden />
+                <img src="cartel_2026-12-11.jpg?v=20261214a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del viernes 11/12/2026" data-fecha="2026-12-11" loading="lazy" hidden />
+                <img src="cartel_2026-12-10.jpg?v=20261214a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del jueves 10/12/2026" data-fecha="2026-12-10" loading="lazy" hidden />
+                <img src="cartel_2026-12-09.jpg?v=20261214a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del miércoles 9/12/2026" data-fecha="2026-12-09" loading="lazy" hidden />
+                <img src="cartel_2026-12-07.jpg?v=20261214a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del lunes 7/12/2026" data-fecha="2026-12-07" loading="lazy" hidden />
+                <img src="cartel_2026-12-05.jpg?v=20261214a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del sábado 5/12/2026" data-fecha="2026-12-05" loading="lazy" hidden />
+                <img src="cartel_2026-12-04.jpg?v=20261214a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del viernes 4/12/2026" data-fecha="2026-12-04" loading="lazy" hidden />
+                <img src="cartel_2026-12-03.jpg?v=20261214a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del jueves 3/12/2026" data-fecha="2026-12-03" loading="lazy" hidden />
+                <img src="cartel_2026-12-02.jpg?v=20261214a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del miércoles 2/12/2026" data-fecha="2026-12-02" loading="lazy" hidden />
+                <img src="cartel_2026-12-01.jpg?v=20261214a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del martes 1/12/2026" data-fecha="2026-12-01" loading="lazy" hidden />
               </div>
             </div>
-            <p class="x-wabtn-row"><button type="button" class="x-histbtn" id="h-toggle" aria-expanded="false" aria-controls="h-panel"><span aria-hidden="true">📅</span> Ver resultados de otro día</button><button type="button" class="x-dlbtn" id="q-dl"><span aria-hidden="true">⬇</span> Descargar imagen</button><span aria-hidden="true" style="position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important"><img id="q-gif" src="cabezas_animada.gif?v=20261212-2125" alt="" aria-hidden="true" width="1" height="1" style="width:1px!important;height:1px!important;max-width:1px!important;display:block!important" /></span></p>
+            <p class="x-wabtn-row"><button type="button" class="x-histbtn" id="h-toggle" aria-expanded="false" aria-controls="h-panel"><span aria-hidden="true">📅</span> Ver resultados de otro día</button><button type="button" class="x-dlbtn" id="q-dl"><span aria-hidden="true">⬇</span> Descargar imagen</button><span aria-hidden="true" style="position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important"><img id="q-gif" src="cabezas_animada.gif?v=20261212-2145" alt="" aria-hidden="true" width="1" height="1" style="width:1px!important;height:1px!important;max-width:1px!important;display:block!important" /></span></p>
             <div class="x-hist" id="h-panel" hidden>
               <div class="x-hist__top">
                 <p class="x-hist__title">Resultados anteriores · elegí la fecha</p>
@@ -1296,30 +1296,30 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
             <div class="x-g x-g--poceada">
               <h3 class="x-g__logo"><img src="logo_poceada.png" alt="Quiniela Poceada (Ciudad)" /></h3>
               <p class="x-price">Valor de la jugada <b>$2.000</b></p>
-              <p class="x-meta">Sorteo 9794 · viernes 11/12/2026</p>               <ul class="x-balls" aria-label="Números sorteados"><li>00</li><li>01</li><li>05</li><li>14</li><li>18</li><li>26</li><li>37</li><li>46</li><li>47</li><li>49</li><li>52</li><li>53</li><li>59</li><li>69</li><li>73</li><li>78</li><li>83</li><li>85</li><li>91</li><li>92</li></ul>               <ul><li>8 aciertos: <strong>VACANTE</strong> · $1.161.619.070,51</li><li>7 aciertos: <strong>VACANTE</strong> · $8.379.612,00</li><li>6 aciertos: <strong>20 ganadores</strong> · $127.174,95 c/u</li><li>5 aciertos: <strong>182 ganadores</strong> · recuperan la apuesta</li><li>Letras UBQY: <strong>1 ganador</strong> · $1.000</li></ul>               <div class="x-pot">                 <p class="x-pozo__game">Próximo pozo</p>                 <p class="x-pozo__fig">$1.198.700.000</p>                 <p class="x-pozo__when">Sábado 12/12</p>               </div>
+              <p class="x-meta">Sorteo 9795 · sábado 12/12/2026</p>               <ul class="x-balls" aria-label="Números sorteados"><li>00</li><li>13</li><li>14</li><li>16</li><li>17</li><li>22</li><li>23</li><li>26</li><li>32</li><li>36</li><li>40</li><li>42</li><li>49</li><li>57</li><li>59</li><li>64</li><li>66</li><li>73</li><li>90</li><li>93</li></ul>               <ul><li>8 aciertos: <strong>1 ganador</strong> · $1.183.869.069</li><li>7 aciertos: <strong>3 ganadores</strong> · $4.421.880 c/u</li><li>6 aciertos: <strong>40 ganadores</strong> · $71.255 c/u</li><li>5 aciertos: <strong>468 ganadores</strong> · $2.000 c/u</li><li>Letras: <strong>ANRV</strong></li></ul>               <div class="x-pot">                 <p class="x-pozo__game">Próximo pozo</p>                 <p class="x-pozo__fig">$150.000.000</p>                 <p class="x-pozo__when">Lunes 14/12/2026</p>               </div>
               <a class="x-wabtn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20a%20la%20Quiniela%20Poceada" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá por WhatsApp</a>
             </div>
             <div class="x-g x-g--lotoplus">
               <h3 class="x-g__logo"><img src="logo_lotoplus.png" alt="Loto Plus" /></h3>
               <p class="x-price">Valor de la jugada <b>$4.000</b></p>
-              <p class="x-meta">Sorteo 3942 · miércoles 09/12/2026 · Número Plus 00</p>
-              <ul><li><span class="x-mod">Tradicional</span><ul class="x-balls"><li>02</li><li>05</li><li>06</li><li>14</li><li>26</li><li>39</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $4.996.960.116</li><li>5 aciertos: <strong>3 ganadores</strong> · $5.052.544 c/u</li><li>4 aciertos: <strong>363 ganadores</strong> · $8.351 c/u</li></ul></li><li><span class="x-mod">Match</span><ul class="x-balls"><li>08</li><li>09</li><li>14</li><li>22</li><li>30</li><li>31</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $2.864.860.742</li><li>5 aciertos: <strong>14 ganadores</strong> · $1.082.688 c/u</li><li>4 aciertos: <strong>592 ganadores</strong> · $5.120 c/u</li></ul></li><li><span class="x-mod">Desquite</span><ul class="x-balls"><li>00</li><li>04</li><li>25</li><li>33</li><li>36</li><li>40</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $204.285.658</li></ul></li><li><span class="x-mod">Sale o Sale</span><ul class="x-balls"><li>05</li><li>07</li><li>16</li><li>19</li><li>40</li><li>44</li></ul><ul class="x-prem"><li>5 aciertos: <strong>5 ganadores</strong> · $7.808.477 c/u</li></ul></li></ul>
+              <p class="x-meta">Sorteo 3943 · sábado 12/12/2026 · Número Plus 07</p>
+              <ul><li><span class="x-mod">Tradicional</span><ul class="x-balls"><li>14</li><li>18</li><li>22</li><li>31</li><li>35</li><li>36</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $5.048.816.489</li><li>5 aciertos: <strong>8 ganadores</strong> · $2.817.327 c/u</li><li>4 aciertos: <strong>567 ganadores</strong> · $7.950 c/u</li></ul></li><li><span class="x-mod">Match</span><ul class="x-balls"><li>08</li><li>09</li><li>10</li><li>12</li><li>18</li><li>42</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $2.916.717.115</li><li>5 aciertos: <strong>32 ganadores</strong> · $704.331 c/u</li><li>4 aciertos: <strong>638 ganadores</strong> · $7.065 c/u</li></ul></li><li><span class="x-mod">Desquite</span><ul class="x-balls"><li>02</li><li>09</li><li>18</li><li>19</li><li>24</li><li>36</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $255.250.152</li></ul></li><li><span class="x-mod">Sale o Sale</span><ul class="x-balls"><li>00</li><li>07</li><li>36</li><li>37</li><li>41</li><li>45</li></ul><ul class="x-prem"><li>5 aciertos: <strong>7 ganadores</strong> · $8.293.430 c/u</li></ul></li></ul>
               <div class="x-pot">
                 <p class="x-pozo__game">Próximo pozo</p>
-                <p class="x-pozo__fig">$24.510.000.000</p>
-                <p class="x-pozo__when">Sábado 12/12</p>
+                <p class="x-pozo__fig">$24.965.000.000</p>
+                <p class="x-pozo__when">Miércoles 16/12/2026</p>
               </div>
               <a class="x-wabtn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20al%20Loto%20Plus" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá por WhatsApp</a>
             </div>
             <div class="x-g x-g--quini6">
               <h3 class="x-g__logo"><img src="logo_quini6.png" alt="Quini 6" /></h3>
               <p class="x-price">Valor de la jugada <b>$4.000</b></p>
-              <p class="x-meta">Sorteo 3433 · miércoles 09/12/2026</p>
-              <ul><li><span class="x-mod">Tradicional</span><ul class="x-balls"><li>05</li><li>16</li><li>31</li><li>35</li><li>38</li><li>45</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $2.655.747.914</li><li>5 aciertos: <strong>3 ganadores</strong> · $12.496.776 c/u</li><li>4 aciertos: <strong>566 ganadores</strong> · $19.871 c/u</li></ul></li><li><span class="x-mod">La Segunda</span><ul class="x-balls"><li>02</li><li>13</li><li>21</li><li>23</li><li>34</li><li>45</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $1.224.565.070</li><li>5 aciertos: <strong>26 ganadores</strong> · $1.441.935 c/u</li><li>4 aciertos: <strong>1.152 ganadores</strong> · $9.763 c/u</li></ul></li><li><span class="x-mod">Revancha</span><ul class="x-balls"><li>07</li><li>15</li><li>21</li><li>26</li><li>33</li><li>42</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $800.000.000</li></ul></li><li><span class="x-mod">Siempre Sale</span><ul class="x-balls"><li>00</li><li>05</li><li>08</li><li>19</li><li>24</li><li>45</li></ul><ul class="x-prem"><li>5 aciertos: <strong>51 ganadores</strong> · $6.593.762 c/u</li></ul></li><li><span class="x-mod">Pozo Extra</span><ul class="x-prem"><li>Ganadores: <strong>828</strong> · $241.545 c/u</li></ul></li></ul>
+              <p class="x-meta">Sorteo 3434 · domingo 13/12/2026</p>
+              <ul><li><span class="x-mod">Tradicional</span><ul class="x-balls"><li>08</li><li>21</li><li>23</li><li>30</li><li>31</li><li>34</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $3.029.996.189</li><li>5 aciertos: <strong>10 ganadores</strong> · $5.721.307 c/u</li><li>4 aciertos: <strong>1.290 ganadores</strong> · $13.305 c/u</li></ul></li><li><span class="x-mod">La Segunda</span><ul class="x-balls"><li>00</li><li>04</li><li>15</li><li>20</li><li>30</li><li>43</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $1.598.813.345</li><li>5 aciertos: <strong>16 ganadores</strong> · $3.575.817 c/u</li><li>4 aciertos: <strong>855 ganadores</strong> · $20.074 c/u</li></ul></li><li><span class="x-mod">Revancha</span><ul class="x-balls"><li>03</li><li>04</li><li>19</li><li>31</li><li>35</li><li>44</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $1.089.813.874</li></ul></li><li><span class="x-mod">Siempre Sale</span><ul class="x-balls"><li>10</li><li>11</li><li>17</li><li>25</li><li>39</li><li>41</li></ul><ul class="x-prem"><li>5 aciertos: <strong>26 ganadores</strong> · $19.741.133 c/u</li></ul></li><li><span class="x-mod">Pozo Extra</span><ul class="x-prem"><li>Ganadores: <strong>424</strong> · $471.698 c/u</li></ul></li></ul>
               <div class="x-pot">
                 <p class="x-pozo__game">Próximo pozo</p>
-                <p class="x-pozo__fig">$6.600.000.000</p>
-                <p class="x-pozo__when">Domingo 13/12</p>
+                <p class="x-pozo__fig">$7.500.000.000</p>
+                <p class="x-pozo__when">Miércoles 16/12/2026 · 21:15</p>
                 <p class="x-pot__extra"><strong>Extraordinario de Navidad:</strong> Domingo 20/12, 21:15 · US$3 millones asegurados en Siempre Sale · Jugada completa $8.000</p>
               </div>
               <a class="x-wabtn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20al%20Quini%206" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá por WhatsApp</a>
@@ -1327,36 +1327,36 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
             <div class="x-g x-g--brinco">
               <h3 class="x-g__logo"><img src="logo_brinco.png" alt="Brinco" /></h3>
               <p class="x-price">Valor de la jugada <b>$1.500</b></p>
-              <p class="x-meta">Sorteo 1383 · domingo 06/12/2026</p>
-              <ul><li><span class="x-mod">Tradicional</span><ul class="x-balls"><li>00</li><li>01</li><li>04</li><li>08</li><li>10</li><li>22</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $848.394.404</li><li>5 aciertos: <strong>5 ganadores</strong> · $1.382.428 c/u</li><li>4 aciertos: <strong>332 ganadores</strong> · $6.870 c/u</li><li>3 aciertos: <strong>5.009 ganadores</strong> · $1.500 c/u</li></ul></li><li><span class="x-mod">Junior</span><ul class="x-balls"><li>10</li><li>23</li><li>25</li><li>29</li><li>32</li><li>36</li></ul><ul class="x-prem"><li>5 aciertos: <strong>6 ganadores</strong> · $5.758.312 c/u</li></ul></li></ul>
+              <p class="x-meta">Sorteo 1384 · domingo 13/12/2026</p>
+              <ul><li><span class="x-mod">Tradicional</span><ul class="x-balls"><li>06</li><li>19</li><li>21</li><li>23</li><li>28</li><li>31</li></ul><ul class="x-prem"><li>6 aciertos: <strong>VACANTE</strong> · $894.227.242</li><li>5 aciertos: <strong>6 ganadores</strong> · $1.133.710 c/u</li><li>4 aciertos: <strong>338 ganadores</strong> · $6.641 c/u</li><li>3 aciertos: <strong>4.799 ganadores</strong> · $1.500 c/u</li></ul></li><li><span class="x-mod">Junior</span><ul class="x-balls"><li>03</li><li>12</li><li>14</li><li>22</li><li>26</li><li>31</li></ul><ul class="x-prem"><li>5 aciertos: <strong>10 ganadores</strong> · $3.400.062 c/u</li></ul></li></ul>
               <div class="x-pot">
                 <p class="x-pozo__game">Próximo pozo</p>
-                <p class="x-pozo__fig">$950.000.000</p>
-                <p class="x-pozo__when">Domingo 13/12</p>
+                <p class="x-pozo__fig">$1.000.000.000</p>
+                <p class="x-pozo__when">Domingo 20/12/2026 · 21:00</p>
               </div>
               <a class="x-wabtn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20al%20Brinco" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá por WhatsApp</a>
             </div>
             <div class="x-g x-g--telekino">
               <h3 class="x-g__logo"><img src="logo_telekino.png" alt="Telekino" /></h3>
               <p class="x-price">Valor de la jugada <b>$4.000</b></p>
-              <p class="x-meta">Sorteo 2457 · domingo 06/12/2026</p>
-              <ul><li><span class="x-mod">Telekino</span><ul class="x-balls"><li>02</li><li>05</li><li>06</li><li>07</li><li>08</li><li>09</li><li>11</li><li>12</li><li>13</li><li>15</li><li>17</li><li>20</li><li>21</li><li>24</li><li>25</li></ul><ul class="x-prem"><li>15 aciertos: <strong>VACANTE</strong> · $314.583.410</li><li>14 aciertos: <strong>24 ganadores</strong> · $722.257 c/u</li><li>13 aciertos: <strong>597 ganadores</strong> · $87.644 c/u</li><li>12 aciertos: <strong>7.061 ganadores</strong> · $25.412 c/u</li></ul></li><li><span class="x-mod">Rekino</span><ul class="x-balls"><li>01</li><li>02</li><li>03</li><li>05</li><li>07</li><li>09</li><li>11</li><li>12</li><li>14</li><li>16</li><li>20</li><li>21</li><li>23</li><li>24</li><li>25</li></ul><ul class="x-prem"><li>14 aciertos: <strong>21 ganadores</strong> · $305.717 c/u</li></ul></li><li><span class="x-mod">Cartones ganadores</span><ul class="x-prem"><li>114.509 · 212.229 · 468.279 · 717.755 · 768.533: <strong>$4.000.000 c/u</strong></li></ul></li></ul>
+              <p class="x-meta">Sorteo 2458 · domingo 13/12/2026</p>
+              <ul><li><span class="x-mod">Telekino</span><ul class="x-balls"><li>01</li><li>02</li><li>06</li><li>09</li><li>10</li><li>11</li><li>12</li><li>15</li><li>17</li><li>18</li><li>19</li><li>20</li><li>22</li><li>23</li><li>24</li></ul><ul class="x-prem"><li>15 aciertos: <strong>VACANTE</strong> · $619.461.331</li><li>14 aciertos: <strong>16 ganadores</strong> · $1.049.962 c/u</li><li>13 aciertos: <strong>610 ganadores</strong> · $83.129 c/u</li><li>12 aciertos: <strong>6.839 ganadores</strong> · $25.428 c/u</li></ul></li><li><span class="x-mod">Rekino</span><ul class="x-balls"><li>01</li><li>02</li><li>05</li><li>07</li><li>08</li><li>11</li><li>12</li><li>13</li><li>15</li><li>16</li><li>18</li><li>20</li><li>22</li><li>23</li><li>24</li></ul><ul class="x-prem"><li>14 aciertos: <strong>17 ganadores</strong> · $365.999 c/u</li></ul></li><li><span class="x-mod">Cartones ganadores</span><ul class="x-prem"><li>98.570 · 158.284 · 301.733 · 326.653 · 793.406</li></ul></li></ul>
               <div class="x-pot">
                 <p class="x-pozo__game">Próximo pozo</p>
-                <p class="x-pozo__fig">$650.000.000</p>
-                <p class="x-pozo__when">Domingo 13/12</p>
+                <p class="x-pozo__fig">$1.000.000.000</p>
+                <p class="x-pozo__when">Domingo 20/12/2026 · 17:15</p>
               </div>
               <a class="x-wabtn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20al%20Telekino" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá por WhatsApp</a>
             </div>
             <div class="x-g x-g--loto5">
               <h3 class="x-g__logo"><img src="logo_loto5plus.png" alt="Loto 5 Plus" /></h3>
               <p class="x-price">Valor de la jugada <b>$1.200</b></p>
-              <p class="x-meta">Sorteo 1473 · sábado 05/12/2026</p>
-              <ul><li><span class="x-mod">Tradicional</span><ul class="x-balls"><li>05</li><li>20</li><li>21</li><li>24</li><li>34</li></ul><ul class="x-prem"><li>5 aciertos: <strong>VACANTE</strong> · $50.000.000</li><li>4 aciertos: <strong>12 ganadores</strong> · $419.139 c/u</li><li>3 aciertos: <strong>385 ganadores</strong> · $1.200 c/u</li></ul></li></ul>
+              <p class="x-meta">Sorteo 1474 · sábado 12/12/2026</p>
+              <ul><li><span class="x-mod">Tradicional</span><ul class="x-balls"><li>00</li><li>01</li><li>07</li><li>09</li><li>21</li></ul><ul class="x-prem"><li>5 aciertos: <strong>1 ganador</strong> · $50.000.000</li><li>4 aciertos: <strong>15 ganadores</strong> · $323.560 c/u</li><li>3 aciertos: <strong>530 ganadores</strong> · $1.200 c/u</li></ul></li></ul>
               <div class="x-pot">
                 <p class="x-pozo__game">Próximo pozo</p>
                 <p class="x-pozo__fig">$50.000.000</p>
-                <p class="x-pozo__when">Sábado 12/12</p>
+                <p class="x-pozo__when">Sábado 19/12/2026</p>
               </div>
               <a class="x-wabtn" href="https://wa.me/5491128631891?text=Hola!%20Quiero%20jugar%20al%20Loto%205%20Plus" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-wa-ico" /></svg>Jugá por WhatsApp</a>
             </div>
@@ -1510,644 +1510,61 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
     <script type="application/json" id="x-historial-juegos-data" src="historial_juegos.json"></script>
     <script>
       // Resultados de la quiniela: reemplazá estos números cada día (20 premios por sorteo, en orden).
-      var LETRAS_IMG = {"Previa": "OMVZ", "Primera": "HQVW", "Matutina": "OUGV", "Vespertina": "JNWZ", "Nocturna": "ANRV"};
+      var LETRAS_IMG = {"Previa": "UUCV", "Primera": "BCMR"};
     var RESULTADOS = {
         "Ciudad": {
-          "Previa": [
-            "6731",
-            "8209",
-            "0472",
-            "6311",
-            "9334",
-            "5541",
-            "3392",
-            "7886",
-            "6822",
-            "2655",
-            "8177",
-            "9076",
-            "9234",
-            "5778",
-            "8331",
-            "3148",
-            "4742",
-            "0771",
-            "1889",
-            "4798"
-          ],
-          "Primera": [
-            "5729",
-            "9188",
-            "6339",
-            "1582",
-            "7190",
-            "7058",
-            "6121",
-            "3313",
-            "9593",
-            "7915",
-            "4644",
-            "5637",
-            "3597",
-            "9790",
-            "3402",
-            "9364",
-            "6654",
-            "4344",
-            "6510",
-            "3319"
-          ],
-          "Matutina": [
-            "4809",
-            "4085",
-            "8999",
-            "2028",
-            "5951",
-            "3426",
-            "6986",
-            "1935",
-            "7408",
-            "7195",
-            "3787",
-            "8268",
-            "9578",
-            "2635",
-            "5248",
-            "7864",
-            "8003",
-            "9302",
-            "7289",
-            "9087"
-          ],
-          "Vespertina": [
-            "3612",
-            "7354",
-            "0928",
-            "7300",
-            "4052",
-            "3591",
-            "5133",
-            "9560",
-            "3812",
-            "0392",
-            "3945",
-            "2505",
-            "1790",
-            "5622",
-            "7292",
-            "2541",
-            "8483",
-            "6375",
-            "5005",
-            "8965"
-          ],
-          "Nocturna": [
-            "6513", "1313", "2526", "7766", "6623", "9342", "8417", "0757", "5359", "6900", "6216", "5822", "0614", "0149", "2790", "5140", "2393", "3136", "2573", "2164"
-          ]
+          "Previa": ["3533", "0515", "0775", "5472", "5535", "2419", "9839", "1639", "8750", "8690", "4986", "6524", "3866", "9626", "6904", "8894", "5471", "1404", "8209", "2568"],
+          "Primera": ["7365", "1131", "2993", "0409", "2289", "9530", "5635", "8637", "1609", "4772", "2438", "8661", "5029", "1790", "2880", "8866", "4675", "8858", "4150", "8618"],
+          "Matutina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Vespertina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Nocturna": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
         },
         "Provincia": {
-          "Previa": [
-            "7961",
-            "0719",
-            "9998",
-            "5404",
-            "4117",
-            "2962",
-            "9437",
-            "5347",
-            "5335",
-            "5541",
-            "6042",
-            "6313",
-            "7300",
-            "8461",
-            "3320",
-            "6707",
-            "3892",
-            "5868",
-            "0284",
-            "5609"
-          ],
-          "Primera": [
-            "1677",
-            "8618",
-            "8601",
-            "7628",
-            "0713",
-            "7146",
-            "8678",
-            "5411",
-            "0998",
-            "5926",
-            "0369",
-            "8754",
-            "3521",
-            "3244",
-            "2154",
-            "9623",
-            "4727",
-            "3635",
-            "6170",
-            "2315"
-          ],
-          "Matutina": [
-            "0137",
-            "8772",
-            "6744",
-            "5921",
-            "8804",
-            "6820",
-            "0443",
-            "8012",
-            "1372",
-            "2950",
-            "4278",
-            "1444",
-            "4806",
-            "0012",
-            "6744",
-            "0944",
-            "8639",
-            "5064",
-            "5471",
-            "7879"
-          ],
-          "Vespertina": [
-            "1643", "5687", "8804", "1470", "1814", "5479", "5613", "5551", "9448", "8757", "7303", "0468", "4835", "8710", "2307", "8695", "8900", "5980", "6975", "1870"
-          ],
-          "Nocturna": [
-            "8519", "9744", "3602", "5419", "5526", "4109", "6731", "6280", "9392", "9914", "8408", "3326", "9641", "2815", "5310", "6784", "5983", "5804", "8741", "8770"
-          ]
+          "Previa": ["2480", "6233", "0627", "8410", "5627", "1320", "9377", "4800", "0324", "5972", "7068", "7480", "5850", "0174", "5443", "2521", "0422", "2175", "5084", "0367"],
+          "Primera": ["6625", "0808", "8605", "1510", "8793", "8361", "7617", "1871", "0272", "8994", "6823", "5647", "9640", "1756", "0372", "8098", "2427", "1948", "2437", "9331"],
+          "Matutina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Vespertina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Nocturna": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
         },
         "Córdoba": {
-          "Previa": [
-            "2620",
-            "6681",
-            "8695",
-            "7688",
-            "2777",
-            "1423",
-            "4704",
-            "8472",
-            "7487",
-            "1378",
-            "7073",
-            "2774",
-            "2845",
-            "6284",
-            "8099",
-            "6104",
-            "7362",
-            "1543",
-            "4134",
-            "5840"
-          ],
-          "Primera": [
-            "9291",
-            "7341",
-            "7213",
-            "2558",
-            "3715",
-            "2051",
-            "5784",
-            "0262",
-            "0518",
-            "4224",
-            "3330",
-            "3977",
-            "3745",
-            "8014",
-            "0178",
-            "6255",
-            "9798",
-            "5855",
-            "6280",
-            "6659"
-          ],
-          "Matutina": [
-            "6374",
-            "6237",
-            "3355",
-            "8441",
-            "7373",
-            "0098",
-            "9963",
-            "9267",
-            "2789",
-            "2702",
-            "9536",
-            "7814",
-            "8822",
-            "3727",
-            "9197",
-            "3229",
-            "9887",
-            "7730",
-            "6960",
-            "5775"
-          ],
-          "Vespertina": [
-            "1811",
-            "6325",
-            "9078",
-            "1942",
-            "9690",
-            "8587",
-            "0840",
-            "3944",
-            "4015",
-            "3589",
-            "7602",
-            "6396",
-            "3226",
-            "2889",
-            "8648",
-            "6944",
-            "5611",
-            "7810",
-            "4146",
-            "0383"
-          ],
-          "Nocturna": [
-            "7509", "0808", "8045", "4812", "8654", "6793", "5666", "1054", "0383", "8086", "3006", "3371", "4691", "1858", "4419", "9291", "4658", "5057", "3480", "6173"
-          ]
+          "Previa": ["3136", "8857", "3830", "3773", "9704", "8625", "7394", "4586", "0613", "5526", "6784", "6150", "2329", "8865", "5373", "1230", "0426", "9377", "0841", "5655"],
+          "Primera": ["1624", "6850", "9994", "6375", "2006", "4140", "2315", "0997", "7356", "9612", "4425", "7567", "8578", "3228", "4658", "1435", "0156", "6549", "5288", "7006"],
+          "Matutina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Vespertina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Nocturna": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
         },
         "Santa Fe": {
-          "Previa": [
-            "0831",
-            "9534",
-            "3041",
-            "1274",
-            "8093",
-            "7388",
-            "9615",
-            "7263",
-            "0025",
-            "3090",
-            "8011",
-            "5524",
-            "6782",
-            "3068",
-            "4313",
-            "4898",
-            "3464",
-            "7376",
-            "8309",
-            "3145"
-          ],
-          "Primera": [
-            "0497",
-            "3051",
-            "0764",
-            "1900",
-            "8716",
-            "1786",
-            "6033",
-            "8082",
-            "2662",
-            "6968",
-            "6302",
-            "2809",
-            "8980",
-            "2397",
-            "4701",
-            "1839",
-            "1439",
-            "0953",
-            "2074",
-            "7720"
-          ],
-          "Matutina": [
-            "5902",
-            "5418",
-            "8713",
-            "8783",
-            "9686",
-            "3615",
-            "2311",
-            "4464",
-            "4011",
-            "5979",
-            "4671",
-            "3579",
-            "8246",
-            "6350",
-            "2285",
-            "8902",
-            "1865",
-            "2986",
-            "9682",
-            "6540"
-          ],
-          "Vespertina": [
-            "6788", "7600", "3507", "5799", "0568", "7933", "8945", "2441", "9958", "5263", "0893", "3438", "0045", "8665", "6702", "8110", "4674", "0263", "1903", "3791"
-          ],
-          "Nocturna": [
-            "1267", "1577", "5361", "9427", "1389", "5615", "4236", "4120", "2800", "7074", "5882", "4483", "8754", "1799", "5268", "4769", "5569", "6983", "6615", "7633"
-          ]
+          "Previa": ["3800", "1816", "1421", "4262", "4617", "0392", "9249", "3535", "7478", "0157", "8406", "6699", "0436", "1467", "1145", "1967", "2063", "8689", "0319", "6646"],
+          "Primera": ["4715", "8966", "1025", "3183", "4495", "9545", "5145", "5248", "1919", "4406", "0539", "7811", "8383", "1261", "4505", "8239", "6933", "0016", "9570", "1986"],
+          "Matutina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Vespertina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Nocturna": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
         },
         "Entre Ríos": {
-          "Previa": [
-            "7040",
-            "6975",
-            "8310",
-            "2053",
-            "0974",
-            "9175",
-            "8661",
-            "1374",
-            "4049",
-            "6813",
-            "4913",
-            "3962",
-            "8115",
-            "0285",
-            "6105",
-            "8985",
-            "0337",
-            "3910",
-            "1134",
-            "3449"
-          ],
-          "Primera": [
-            "1259",
-            "0517",
-            "2080",
-            "2418",
-            "7012",
-            "0029",
-            "8103",
-            "7262",
-            "0015",
-            "3111",
-            "6134",
-            "7639",
-            "0677",
-            "2140",
-            "9551",
-            "6492",
-            "0216",
-            "0215",
-            "5648",
-            "5946"
-          ],
-          "Matutina": [
-            "1730",
-            "1928",
-            "4828",
-            "0977",
-            "4734",
-            "9532",
-            "1182",
-            "3641",
-            "6885",
-            "0123",
-            "6267",
-            "7923",
-            "2926",
-            "8315",
-            "4837",
-            "3934",
-            "2428",
-            "6773",
-            "9385",
-            "9611"
-          ],
-          "Vespertina": [
-            "9695",
-            "8557",
-            "5492",
-            "7649",
-            "7026",
-            "3624",
-            "9348",
-            "0863",
-            "5044",
-            "3076",
-            "0220",
-            "4435",
-            "9095",
-            "9379",
-            "1953",
-            "5975",
-            "3701",
-            "9004",
-            "0881",
-            "9031"
-          ],
-          "Nocturna": [
-            "4949", "1748", "7052", "7155", "9876", "4100", "7427", "4894", "5764", "7793", "6140", "7129", "4909", "1565", "2345", "9390", "2969", "4455", "4825", "2839"
-          ]
+          "Previa": ["3654", "7614", "4867", "5092", "3782", "3319", "2069", "6464", "7868", "1346", "0250", "0551", "4819", "2761", "7453", "0303", "4712", "3825", "8263", "1924"],
+          "Primera": ["6240", "1313", "1742", "9478", "9381", "4251", "5592", "6586", "2061", "6677", "0995", "4823", "2761", "3457", "1352", "8729", "4920", "1027", "2471", "2821"],
+          "Matutina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Vespertina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Nocturna": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
         },
         "Mendoza": {
-          "Previa": [
-            "6491",
-            "0845",
-            "6334",
-            "4781",
-            "4628",
-            "0282",
-            "3828",
-            "0892",
-            "2740",
-            "8297",
-            "1758",
-            "4513",
-            "4421",
-            "6201",
-            "4280",
-            "9415",
-            "2261",
-            "1568",
-            "1544",
-            "1080"
-          ],
-          "Primera": [
-            "8868",
-            "6488",
-            "3121",
-            "8617",
-            "8788",
-            "6555",
-            "0112",
-            "9924",
-            "7011",
-            "8920",
-            "6202",
-            "7354",
-            "8039",
-            "1542",
-            "3884",
-            "8224",
-            "2027",
-            "4540",
-            "7498",
-            "1072"
-          ],
-          "Matutina": [
-            "8583",
-            "3423",
-            "3941",
-            "5515",
-            "1982",
-            "4277",
-            "9341",
-            "6585",
-            "3294",
-            "4062",
-            "1888",
-            "6135",
-            "6200",
-            "4693",
-            "4738",
-            "1863",
-            "0923",
-            "6260",
-            "7153",
-            "6250"
-          ],
-          "Vespertina": [
-            "9053",
-            "9442",
-            "7523",
-            "4379",
-            "1195",
-            "1002",
-            "2225",
-            "4037",
-            "3159",
-            "5377",
-            "7159",
-            "6020",
-            "8350",
-            "8819",
-            "8213",
-            "3282",
-            "8919",
-            "4949",
-            "5954",
-            "9667"
-          ],
-          "Nocturna": [
-            "5056", "2365", "8344", "2772", "9219", "9709", "2249", "4081", "5280", "1429", "6560", "0737", "1440", "8101", "3353", "5932", "0205", "8228", "3485", "8464"
-          ]
+          "Previa": ["4443", "8742", "9346", "9808", "9260", "3487", "3813", "0924", "5568", "8446", "8723", "7862", "7188", "6168", "4034", "5994", "0424", "5663", "0977", "1902"],
+          "Primera": ["8893", "0862", "1387", "0856", "0791", "5222", "8694", "3236", "7625", "7372", "6921", "9209", "1113", "5466", "3369", "9816", "2793", "5747", "3797", "3024"],
+          "Matutina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Vespertina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Nocturna": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
         },
         "Uruguaya": {
-          "Previa": [
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
-          ],
-          "Primera": [
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
-          ],
-          "Matutina": [
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
-          ],
-          "Vespertina": [
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
-          ],
-          "Nocturna": [
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
-          ]
+          "Previa": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Primera": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Matutina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Vespertina": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+          "Nocturna": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
         }
       };
       var SORTEOS = ["Previa", "Primera", "Matutina", "Vespertina", "Nocturna"];
 
-      var FECHA = "12/12/2026";
+      var FECHA = "14/12/2026";
 
       // Resultados anteriores: últimos 10 días de sorteo (20 premios por lotería y turno), de historial10.json.
       const HISTORIAL = (function () {
@@ -2983,7 +2400,7 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           return dm != null && (+m[4] * 60 + +m[5]) >= dm;
         }
         function setGifMode(on) {
-          on = !!(on && gif && gifReady());
+          on = false; // Lucas 12/12: sin GIF, se baja la imagen
           if (on === gifMode) return;
           gifMode = on;
           if (qdl) qdl.innerHTML = on ? GIF_LABEL : LABEL;
@@ -3027,6 +2444,12 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           busy(qdl, true);
           ready(img).then(function () {
             var src = img.currentSrc || img.src;
+            // Lucas 14/12: el tablero vivo es la imagen vacía + números encima; se descarga el cartel ya armado.
+            var mv = /cartel_vacio(?:_(\d{4})-(\d{2})-(\d{2}))?/.exec(src);
+            if (mv) {
+              src = new URL("cartel_cabezas_sitio.jpg?v=" + Date.now(), location.href).href;
+              if (mv[1]) name = "cabezas-" + mv[3] + "-" + mv[2] + "-" + mv[1] + ".jpg";
+            }
             if (window.ElegiApp && ElegiApp.download && /^https:/.test(src)) {
               var ext = (/\.(png|jpe?g|gif|webp)(\?|#|$)/i.exec(src) || [])[1];
               if (ext) name = name.replace(/\.jpg$/, "." + ext.toLowerCase().replace("jpeg", "jpg"));

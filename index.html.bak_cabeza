@@ -1243,14 +1243,14 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           <div class="head">
             
             <h2>Las cabezas del día, en nuestro cartel.</h2>
-            <p class="head__sub x-updated">Actualizado: martes 15/12/2026, 15:20</p>
+            <p class="head__sub x-updated">Actualizado: martes 15/12/2026, 15:30</p>
           </div>
           <div>
             <p class="x-hint">Tocá un número para ver los 20 premios</p>
             <p class="x-past" id="q-past" hidden><span class="chip chip--solid" id="q-past-label"></span><button type="button" class="x-histback" id="q-today">Volver a hoy</button></p>
             <div class="x-signscroll">
               <div class="x-sign" id="q-sign">
-                <img src="cartel_cabezas_sitio.jpg?v=1797358788" width="1376" height="849" alt="Cartel de la agencia con las cabezas del día del martes 15/12/2026: Ciudad, Provincia, Córdoba, Santa Fe, Entre Ríos, Uruguaya y Mendoza, en los sorteos Previa, Primera, Matutina, Vespertina y Nocturna" data-fecha="" />
+                <img src="cartel_cabezas_sitio.jpg?v=1797358957" width="1376" height="849" alt="Cartel de la agencia con las cabezas del día del martes 15/12/2026: Ciudad, Provincia, Córdoba, Santa Fe, Entre Ríos, Uruguaya y Mendoza, en los sorteos Previa, Primera, Matutina, Vespertina y Nocturna" data-fecha="" />
                 <img src="cartel_2026-12-14.jpg?v=20261214-2135" width="1376" height="849" alt="Cartel de la agencia con las cabezas del lunes 14/12/2026" data-fecha="2026-12-14" loading="lazy" hidden />
                 <img src="cartel_2026-12-12.jpg?v=20261214-2135" width="1376" height="849" alt="Cartel de la agencia con las cabezas del sábado 12/12/2026" data-fecha="2026-12-12" loading="lazy" hidden />
                 <img src="cartel_2026-12-11.jpg?v=20261214-2135" width="1376" height="849" alt="Cartel de la agencia con las cabezas del viernes 11/12/2026" data-fecha="2026-12-11" loading="lazy" hidden />
@@ -1510,7 +1510,7 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
     <script type="application/json" id="x-historial-juegos-data" src="historial_juegos.json"></script>
     <script>
       // Resultados de la quiniela: reemplazá estos números cada día (20 premios por sorteo, en orden).
-      var LETRAS_IMG = {"Previa": "IFLM", "Primera": "ANPR"};
+      var LETRAS_IMG = {"Previa": "IFLM", "Primera": "ANPR", "Matutina": "USWY"};
     var RESULTADOS = {
         "Ciudad": {
           "Previa": [
@@ -1671,25 +1671,25 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           ],
           "Matutina": [
             "5071",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
+            "7682",
+            "3447",
+            "6655",
+            "4741",
+            "4285",
+            "0472",
+            "7226",
+            "8726",
+            "2593",
+            "0995",
+            "3969",
+            "0481",
+            "0351",
+            "0471",
+            "5240",
+            "8741",
+            "1720",
+            "8548",
+            "3872"
           ],
           "Vespertina": [
             "",
@@ -2230,7 +2230,7 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
             ""
           ],
           "Matutina": [
-            "",
+            "8255",
             "",
             "",
             "",

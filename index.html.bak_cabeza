@@ -1250,7 +1250,7 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
             <p class="x-past" id="q-past" hidden><span class="chip chip--solid" id="q-past-label"></span><button type="button" class="x-histback" id="q-today">Volver a hoy</button></p>
             <div class="x-signscroll">
               <div class="x-sign" id="q-sign">
-                <img src="cartel_cabezas_sitio.jpg?v=1797552965" width="1376" height="849" alt="Cartel de la agencia con las cabezas del día del jueves 17/12/2026: Ciudad, Provincia, Córdoba, Santa Fe, Entre Ríos, Uruguaya y Mendoza, en los sorteos Previa, Primera, Matutina, Vespertina y Nocturna" data-fecha="" />
+                <img src="cartel_cabezas_sitio.jpg?v=1797553054" width="1376" height="849" alt="Cartel de la agencia con las cabezas del día del jueves 17/12/2026: Ciudad, Provincia, Córdoba, Santa Fe, Entre Ríos, Uruguaya y Mendoza, en los sorteos Previa, Primera, Matutina, Vespertina y Nocturna" data-fecha="" />
                 <img src="cartel_2026-12-15.jpg?v=20261215-2130" width="1376" height="849" alt="Cartel de la agencia con las cabezas del martes 15/12/2026" data-fecha="2026-12-15" loading="lazy" hidden />
                 <img src="cartel_2026-12-14.jpg?v=20261215-2130" width="1376" height="849" alt="Cartel de la agencia con las cabezas del lunes 14/12/2026" data-fecha="2026-12-14" loading="lazy" hidden />
                 <img src="cartel_2026-12-12.jpg?v=20261215-2130" width="1376" height="849" alt="Cartel de la agencia con las cabezas del sábado 12/12/2026" data-fecha="2026-12-12" loading="lazy" hidden />
@@ -1517,7 +1517,28 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           "Primera": "0447 3970 5742 8911 9618 8425 4518 4320 2152 1668 2750 7911 9797 3817 6339 7519 3215 8194 3547 2216",
           "Matutina": "3187 2708 2537 3316 7627 9363 4415 4369 4276 8535 9913 0299 7700 7015 7868 3590 3424 7135 3803 5986",
           "Vespertina": "8403 7991 7718 6310 2816 5853 9360 1210 3810 6490 8409 4218 6141 7764 4218 0408 2796 7910 2464 7878",
-          "Nocturna": ""
+          "Nocturna": [
+            "1395",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         },
         "Provincia": {
           "Previa": "5306 6839 6334 8397 1432 9420 3370 4602 5476 3143 2778 7906 1332 5844 3206 8628 6647 2184 3356 1444",
@@ -1545,7 +1566,28 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
             "",
             ""
           ],
-          "Nocturna": ""
+          "Nocturna": [
+            "7734",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         },
         "Córdoba": {
           "Previa": "7527 7275 6285 9237 7144 6687 3656 1230 1176 8686 2217 8417 8614 8632 0549 1205 6940 3542 8729 5522",
@@ -1640,7 +1682,28 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
         },
         "Uruguaya": {
           "Matutina": "3915 3723 3142 3168 3142 3585 3808 3398 3969 3927 3004 3881 3332 3439 3021 3690 3724 3690 3749 3718",
-          "Nocturna": ""
+          "Nocturna": [
+            "1754",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
         }
       };
       var SORTEOS = ["Previa", "Primera", "Matutina", "Vespertina", "Nocturna"];

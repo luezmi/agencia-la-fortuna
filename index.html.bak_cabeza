@@ -1243,14 +1243,14 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           <div class="head">
             
             <h2>Las cabezas del día, en nuestro cartel.</h2>
-            <p class="head__sub x-updated">Actualizado: lunes 21/12/2026, 12:40</p>
+            <p class="head__sub x-updated">Actualizado: lunes 21/12/2026, 15:30</p>
           </div>
           <div>
             <p class="x-hint">Tocá un número para ver los 20 premios</p>
             <p class="x-past" id="q-past" hidden><span class="chip chip--solid" id="q-past-label"></span><button type="button" class="x-histback" id="q-today">Volver a hoy</button></p>
             <div class="x-signscroll">
               <div class="x-sign" id="q-sign">
-                <img src="cartel_cabezas_sitio.jpg?v=1797876685" width="1376" height="849" alt="Cartel de la agencia con las cabezas del día del lunes 21/12/2026: Ciudad, Provincia, Córdoba, Santa Fe, Entre Ríos, Uruguaya y Mendoza, en los sorteos Previa, Primera, Matutina, Vespertina y Nocturna" data-fecha="" />
+                <img src="cartel_cabezas_sitio.jpg?v=2112M" width="1376" height="849" alt="Cartel de la agencia con las cabezas del día del lunes 21/12/2026: Ciudad, Provincia, Córdoba, Santa Fe, Entre Ríos, Uruguaya y Mendoza, en los sorteos Previa, Primera, Matutina, Vespertina y Nocturna" data-fecha="" />
                 <img src="cartel_2026-12-19.jpg?v=20261221a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del sábado 19/12/2026" data-fecha="2026-12-19" loading="lazy" hidden />
                 <img src="cartel_2026-12-18.jpg?v=20261221a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del viernes 18/12/2026" data-fecha="2026-12-18" loading="lazy" hidden />
                 <img src="cartel_2026-12-17.jpg?v=20261221a1230" width="1376" height="849" alt="Cartel de la agencia con las cabezas del jueves 17/12/2026" data-fecha="2026-12-17" loading="lazy" hidden />
@@ -1516,7 +1516,7 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
     <script type="application/json" id="x-historial-juegos-data" src="historial_juegos.json"></script>
     <script>
       // Resultados de la quiniela: reemplazá estos números cada día (20 premios por sorteo, en orden).
-      var LETRAS_IMG = {"Previa": "ILQT", "Primera": "BMQW"};
+      var LETRAS_IMG = {"Previa": "ILQT", "Primera": "BMQW", "Matutina": "FJTW"};
     var RESULTADOS = {
         "Ciudad": {
           "Previa": [
@@ -1562,6 +1562,28 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
             "2319",
             "5361",
             "4914"
+          ],
+          "Matutina": [
+            "0297",
+            "4911",
+            "2514",
+            "3183",
+            "6042",
+            "0909",
+            "4699",
+            "7263",
+            "5656",
+            "9774",
+            "7604",
+            "5033",
+            "8217",
+            "4729",
+            "8695",
+            "7427",
+            "8311",
+            "3540",
+            "0005",
+            "8740"
           ]
         },
         "Provincia": {
@@ -1611,23 +1633,23 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           ],
           "Matutina": [
             "2365",
+            "7995",
+            "",
+            "0957",
             "",
             "",
             "",
+            "8543",
+            "2821",
+            "3670",
+            "7801",
             "",
+            "9240",
             "",
+            "8732",
             "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
+            "8173",
+            "8758",
             "",
             ""
           ]
@@ -1679,25 +1701,25 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           ],
           "Matutina": [
             "8981",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
+            "4776",
+            "9636",
+            "6494",
+            "7522",
+            "7490",
+            "6061",
+            "2136",
+            "5759",
+            "0672",
+            "2504",
+            "2980",
+            "3062",
+            "2351",
+            "0681",
+            "1789",
+            "9607",
+            "4929",
+            "7261",
+            "1232"
           ]
         },
         "Santa Fe": {
@@ -1747,25 +1769,25 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
           ],
           "Matutina": [
             "9519",
+            "3172",
+            "3816",
+            "3077",
+            "5479",
+            "1438",
+            "2319",
+            "7754",
+            "8606",
+            "5796",
+            "0621",
+            "8077",
+            "4130",
+            "4054",
+            "1330",
             "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            ""
+            "2147",
+            "7297",
+            "2251",
+            "5690"
           ]
         },
         "Entre Ríos": {
@@ -1812,6 +1834,28 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
             "9058",
             "2783",
             "5996"
+          ],
+          "Matutina": [
+            "2019",
+            "",
+            "7633",
+            "2030",
+            "3449",
+            "0111",
+            "",
+            "1422",
+            "4137",
+            "",
+            "8818",
+            "8700",
+            "8761",
+            "4864",
+            "2030",
+            "2488",
+            "2589",
+            "0126",
+            "7555",
+            ""
           ]
         },
         "Mendoza": {
@@ -1858,9 +1902,11 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
             "3753",
             "7896",
             "1669"
-          ],
+          ]
+        },
+        "Uruguaya": {
           "Matutina": [
-            "9887",
+            "0220",
             "",
             "",
             "",
@@ -1870,7 +1916,7 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
             "",
             "",
             "",
-            "",
+            "0768",
             "",
             "",
             "",
@@ -1881,8 +1927,7 @@ else{window.open("https://www.mercadopago.com.ar/","_blank")}return false}
             "",
             ""
           ]
-        },
-        "Uruguaya": {}
+        }
       };
       var SORTEOS = ["Previa", "Primera", "Matutina", "Vespertina", "Nocturna"];
 
